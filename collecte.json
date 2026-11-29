@@ -1,0 +1,17 @@
+{
+  "objectif": 30140,
+  "trousseAProjets": {
+    "montant": 1380,
+    "donateurs": 5,
+    "maj": "2026-11-28 01:06"
+  },
+  "actionsLocales": [
+    { "id": "act-crepes", "label": "Crêpes Pass’Montagne (03/10/2026)", "montant": 488 },
+    { "id": "act-vanille", "label": "Vanille de La Réunion", "montant": 500 },
+    { "id": "act-popcorn", "label": "Pop-corn Cinévadrouille", "montant": 61 },
+    { "id": "act-noel", "label": "Marché de Noël de Sigoyer", "montant": 50 }
+  ],
+  "subventions": [
+    { "id": "sub-sigoyer", "label": "Commune de Sigoyer", "montant": 4080 }
+  ]
+}
