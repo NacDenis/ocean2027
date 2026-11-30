@@ -832,17 +832,12 @@
     document.addEventListener("click", (e) => { if (navMenu.open && !navMenu.contains(e.target)) navMenu.removeAttribute("open"); });
   }
 
-  /* ---------- 7. Formulaire de contact (envoi direct + accusé auto) ---------- */
+  /* ---------- 7. Formulaire de contact (envoi direct Web3Forms) ---------- */
   const form = document.getElementById("contact-form");
   if (form) {
+    const WEB3FORMS_KEY = "ece7b17f-8377-4167-a56c-29e2d437c535";
     let fbHideTimer = null;
     let fbClearTimer = null;
-    const AUTORESPONSE =
-      "Bonjour,\n\n" +
-      "Votre message a bien été envoyé. Merci pour l’intérêt que vous portez à ce projet. " +
-      "Nous vous faisons un retour le plus rapidement possible, et très certainement sous 48 h.\n\n" +
-      "Bien cordialement,\n" +
-      "L’école de Sigoyer et les parents — ocean2027.fr";
 
     function showFeedback(kind, html, autoHideMs) {
       const fb = document.getElementById("form-feedback");
@@ -901,25 +896,25 @@
       showFeedback("", "");
 
       try {
-        const res = await fetch(`https://formsubmit.co/ajax/${CONTACT_EMAIL}`, {
+        const res = await fetch("https://api.web3forms.com/submit", {
           method: "POST",
           headers: {
             "Content-Type": "application/json",
             "Accept": "application/json"
           },
           body: JSON.stringify({
-            Nom: name,
-            Email: email,
-            Objet: subject,
-            Message: msg,
-            _subject: `[ocean2027.fr] ${subject}`,
-            _replyto: email,
-            _autoresponse: AUTORESPONSE,
-            _template: "table",
-            _captcha: "false"
+            access_key: WEB3FORMS_KEY,
+            from_name: "Site ocean2027.fr",
+            subject: `[ocean2027.fr] ${subject}`,
+            name: name,
+            email: email,
+            replyto: email,
+            message: msg,
+            botcheck: ""
           })
         });
-        if (!res.ok) throw new Error("HTTP " + res.status);
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok || !data.success) throw new Error(data.message || "HTTP " + res.status);
         form.reset();
         showFeedback(
           "success",
