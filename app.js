@@ -141,7 +141,7 @@
       { id: "act-noel", label: "Marché de Noël de Sigoyer", montant: 50 }
     ],
     subventions: [
-      { id: "sub-sigoyer", label: "Commune de Sigoyer", montant: 4080 }
+      { id: "sub-sigoyer", label: "Subventions", montant: 4080 }
     ]
   };
   let liveCollecte = DEFAULT_COLLECTE;
@@ -193,7 +193,7 @@
     if (typeof MODALS === "object" && MODALS["action-trousse"]) {
       MODALS["action-trousse"].html = `
         ${fact("Mécénat (La Trousse à Projets)", `${fmtEur(trousse)}${donors ? ` (${donors} dons)` : ""}`, "Total réuni (mécénat + actions + subventions)", `${fmtEur(total)} / ${fmtEur(objectif)}`)}
-        <p>Répartition actuelle : <strong>${fmtEur(trousse)}</strong> de mécénat en ligne, <strong>${fmtEur(actions)}</strong> d’actions des parents et <strong>${fmtEur(subventions)}</strong> de subventions (commune de Sigoyer).</p>
+        <p>Répartition actuelle : <strong>${fmtEur(trousse)}</strong> de mécénat en ligne, <strong>${fmtEur(actions)}</strong> d’actions des parents et <strong>${fmtEur(subventions)}</strong> de subventions.</p>
         <p>La collecte défiscalisée en ligne reste ouverte jusqu’au <strong>10 janvier 2027</strong> pour les particuliers, artisans et entreprises (−60 % entreprises / −66 % particuliers).</p>
         <div class="modal-actions">
           <a href="${DONATE_URL}" target="_blank" rel="noopener" class="btn btn-primary">Donner sur le dossier n° 24947 ↗</a>

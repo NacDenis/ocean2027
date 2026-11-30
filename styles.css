@@ -845,6 +845,47 @@ strong { font-weight: 600; }
 .is-goal .cal-body h3 { font-size: 1.6875rem; color: var(--amber-gold); }
 
 /* ---------- CH. 05 : MUR DES MÉCÈNES (PAPIER CRÈME) ----------------------- */
+.mecenes-pending-wrap {
+  position: relative;
+  overflow: hidden;
+}
+.mecenes-pending-wrap .mecenes-grid {
+  filter: blur(8px);
+  opacity: 0.45;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.mecenes-pending-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: rgba(250, 248, 244, 0.35);
+}
+.mecenes-pending-card {
+  max-width: 480px;
+  text-align: center;
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--slate-abyss);
+  padding: 28px 32px;
+  box-shadow: 0 12px 32px rgba(27, 42, 52, 0.10);
+}
+.mecenes-pending-card h3 {
+  font-family: var(--serif);
+  font-size: 1.375rem;
+  font-weight: 600;
+  color: var(--ink);
+  margin: 6px 0 10px;
+}
+.mecenes-pending-card p {
+  font-size: var(--fs-sm);
+  color: var(--ink-muted);
+  margin-bottom: 18px;
+}
 .mecenes-grid {
   display: grid;
   grid-template-columns: repeat(5, 1fr);
