@@ -698,7 +698,7 @@
         <p><strong>Éditeur du site :</strong> Projet pédagogique « Sigoyer 2027 — Projet Océan », porté par les parents d’élèves et l’association <strong>Planète Mômes</strong>, en lien avec l’École primaire publique de Sigoyer, Le Village, 05130 Sigoyer (Hautes-Alpes).</p>
         <p><strong>Contact :</strong> <a class="link" href="mailto:contact@ocean2027.fr">contact@ocean2027.fr</a></p>
         <p><strong>Hébergement :</strong> GitHub, Inc. (GitHub Pages), 88 Colin P Kelly Jr St, San Francisco, CA 94107, États-Unis. Nom de domaine enregistré auprès d’OVHcloud, 2 rue Kellermann, 59100 Roubaix, France.</p>
-        <p><strong>Données personnelles &amp; cookies :</strong> Ce site ne dépose aucun cookie publicitaire ni traceur de suivi, et ne stocke aucune donnée personnelle. Le formulaire de contact ouvre simplement votre logiciel de messagerie local.</p>
+        <p><strong>Données personnelles &amp; cookies :</strong> Ce site ne dépose aucun cookie publicitaire ni traceur de suivi, et ne stocke aucune donnée personnelle. Les messages envoyés via le formulaire de contact sont transmis directement à l’adresse <a class="link" href="mailto:contact@ocean2027.fr">contact@ocean2027.fr</a> uniquement pour vous répondre.</p>
         <p><strong>Collecte de dons :</strong> Les dons défiscalisés sont encaissés et gérés exclusivement par le GIP public <strong>La Trousse à Projets</strong> (dossier n° 24947), qui délivre les reçus fiscaux officiels.</p>`
     }
   };
@@ -832,23 +832,113 @@
     document.addEventListener("click", (e) => { if (navMenu.open && !navMenu.contains(e.target)) navMenu.removeAttribute("open"); });
   }
 
-  /* ---------- 7. Formulaire de contact (mailto) ---------- */
+  /* ---------- 7. Formulaire de contact (envoi direct + accusé auto) ---------- */
   const form = document.getElementById("contact-form");
   if (form) {
-    form.addEventListener("submit", (e) => {
-      e.preventDefault();
+    let fbHideTimer = null;
+    let fbClearTimer = null;
+    const AUTORESPONSE =
+      "Bonjour,\n\n" +
+      "Votre message a bien été envoyé. Merci pour l’intérêt que vous portez à ce projet. " +
+      "Nous vous faisons un retour le plus rapidement possible, et très certainement sous 48 h.\n\n" +
+      "Bien cordialement,\n" +
+      "L’école de Sigoyer et les parents — ocean2027.fr";
+
+    function showFeedback(kind, html, autoHideMs) {
       const fb = document.getElementById("form-feedback");
-      const name = document.getElementById("f-name").value.trim();
-      const msg = document.getElementById("f-msg").value.trim();
-      if (!name || !msg) {
-        if (fb) fb.textContent = "Merci d’indiquer votre nom et votre message.";
-        (name ? document.getElementById("f-msg") : document.getElementById("f-name")).focus();
+      if (!fb) return;
+      clearTimeout(fbHideTimer);
+      clearTimeout(fbClearTimer);
+      fb.className = "form-feedback" + (kind ? " is-" + kind : "");
+      fb.innerHTML = html;
+      if (autoHideMs) {
+        fbHideTimer = setTimeout(() => {
+          fb.classList.add("is-fading");
+          fbClearTimer = setTimeout(() => {
+            fb.className = "form-feedback";
+            fb.innerHTML = "";
+          }, 650);
+        }, autoHideMs);
+      }
+    }
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const nameEl = document.getElementById("f-name");
+      const emailEl = document.getElementById("f-email");
+      const subjectEl = document.getElementById("f-subject");
+      const msgEl = document.getElementById("f-msg");
+      const honeyEl = document.getElementById("f-honey");
+      const btn = document.getElementById("f-submit");
+
+      if (honeyEl && honeyEl.value) return;
+
+      const name = nameEl.value.trim();
+      const email = emailEl.value.trim();
+      const subject = subjectEl.value.trim() || "Projet Océan 2027";
+      const msg = msgEl.value.trim();
+
+      if (!name) {
+        showFeedback("error", "Merci d’indiquer votre nom ou votre entreprise.");
+        nameEl.focus();
         return;
       }
-      const subject = document.getElementById("f-subject").value.trim() || "Projet Océan 2027";
-      const body = `Bonjour,\n\n${msg}\n\n${name}\n`;
-      window.location.href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-      if (fb) fb.textContent = "Votre messagerie s’ouvre avec le message prêt à partir. Merci !";
+      if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        showFeedback("error", "Merci d’indiquer une adresse e-mail valide pour recevoir notre réponse.");
+        emailEl.focus();
+        return;
+      }
+      if (!msg) {
+        showFeedback("error", "Merci de saisir votre message.");
+        msgEl.focus();
+        return;
+      }
+
+      if (btn) {
+        btn.disabled = true;
+        btn.textContent = "Envoi en cours…";
+      }
+      showFeedback("", "");
+
+      try {
+        const res = await fetch(`https://formsubmit.co/ajax/${CONTACT_EMAIL}`, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "Accept": "application/json"
+          },
+          body: JSON.stringify({
+            Nom: name,
+            Email: email,
+            Objet: subject,
+            Message: msg,
+            _subject: `[ocean2027.fr] ${subject}`,
+            _replyto: email,
+            _autoresponse: AUTORESPONSE,
+            _template: "table",
+            _captcha: "false"
+          })
+        });
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        form.reset();
+        showFeedback(
+          "success",
+          "<strong>Votre message a bien été envoyé.</strong>" +
+          "Merci pour l’intérêt que vous portez à ce projet. Nous vous faisons un retour le plus rapidement possible, et très certainement sous 48 h." +
+          "<span class=\"fb-sign\">Bien cordialement, L’école de Sigoyer et les parents</span>",
+          8000
+        );
+      } catch (err) {
+        showFeedback(
+          "error",
+          `L’envoi direct a rencontré un souci momentané. Vous pouvez nous écrire directement à <a class="link" href="mailto:${CONTACT_EMAIL}">${CONTACT_EMAIL}</a>.`
+        );
+      } finally {
+        if (btn) {
+          btn.disabled = false;
+          btn.textContent = "Envoyer le message";
+        }
+      }
     });
   }
   /* ---------- 8. Protection simple des photos (clic droit & glisser-déposer) ---------- */

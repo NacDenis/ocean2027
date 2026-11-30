@@ -744,18 +744,23 @@
 
           <div class="field">
             <label for="f-name">Votre nom ou votre entreprise</label>
-            <input id="f-name" name="name" type="text" required autocomplete="name">
+            <input id="f-name" name="name" type="text" required autocomplete="name" maxlength="160">
+          </div>
+          <div class="field">
+            <label for="f-email">Votre adresse e-mail</label>
+            <input id="f-email" name="email" type="email" required autocomplete="email" placeholder="nom@exemple.fr" maxlength="160">
           </div>
           <div class="field">
             <label for="f-subject">Objet</label>
-            <input id="f-subject" name="subject" type="text" placeholder="Mécénat, logo, tombola, question…">
+            <input id="f-subject" name="subject" type="text" placeholder="Mécénat, logo, tombola, question…" maxlength="200">
           </div>
           <div class="field">
             <label for="f-msg">Votre message</label>
-            <textarea id="f-msg" name="message" rows="4" required></textarea>
+            <textarea id="f-msg" name="message" rows="4" required maxlength="6000"></textarea>
           </div>
-          <button type="submit" class="btn btn-primary">Envoyer le message</button>
-          <p id="form-feedback" class="form-feedback" aria-live="polite"></p>
+          <input type="text" name="_honey" id="f-honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none">
+          <button type="submit" class="btn btn-primary" id="f-submit">Envoyer le message</button>
+          <div id="form-feedback" class="form-feedback" role="status" aria-live="polite"></div>
         </form>
       </div>
       <div class="wrap closing-banner">
