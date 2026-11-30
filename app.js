@@ -832,10 +832,12 @@
     document.addEventListener("click", (e) => { if (navMenu.open && !navMenu.contains(e.target)) navMenu.removeAttribute("open"); });
   }
 
-  /* ---------- 7. Formulaire de contact (envoi direct Web3Forms) ---------- */
+  /* ---------- 7. Formulaire de contact (envoi direct Web3Forms + anti-spam invisible) ---------- */
   const form = document.getElementById("contact-form");
   if (form) {
     const WEB3FORMS_KEY = "ece7b17f-8377-4167-a56c-29e2d437c535";
+    const formLoadedAt = Date.now();
+    let lastSentAt = 0;
     let fbHideTimer = null;
     let fbClearTimer = null;
 
@@ -867,6 +869,11 @@
       const btn = document.getElementById("f-submit");
 
       if (honeyEl && honeyEl.value) return;
+      if (Date.now() - formLoadedAt < 3000) return;
+      if (lastSentAt && Date.now() - lastSentAt < 30000) {
+        showFeedback("error", "Votre message vient d’être envoyé. Merci de patienter quelques secondes avant d’en envoyer un autre.");
+        return;
+      }
 
       const name = nameEl.value.trim();
       const email = emailEl.value.trim();
@@ -915,6 +922,7 @@
         });
         const data = await res.json().catch(() => ({}));
         if (!res.ok || !data.success) throw new Error(data.message || "HTTP " + res.status);
+        lastSentAt = Date.now();
         form.reset();
         showFeedback(
           "success",
