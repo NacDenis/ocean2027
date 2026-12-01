@@ -18,7 +18,7 @@
     ceuseCorniche: "assets/51c410_b2d4fd4c6d5f4056aafae4dbf49ba52e~mv2.jpg",
     sentier: "assets/51c410_f320dcde56db4d5c85344724088e57c6~mv2.webp",
     estran: "assets/51c410_568f1894b53649819cd785b548db53e5~mv2.jpg",
-    carteAutocar: "assets/51c410_8b6720d638ae47db8cef802c7e997765~mv2.jpg",
+    carteAutocar: "assets/51c410_8b6720d638ae47db8cef802c7e997765~mv2.jpg?v=2",
     archiveRefuge: "assets/01_refuge_pre_de_la_chaumette.jpg",
     plageJard: "assets/51c410_ad51135586a2432489d1a911ea9b2357~mv2.jpg",
     guittiere: "assets/51c410_9fe907e89f0045b7999c2db7bf4c4156~mv2.jpg",
