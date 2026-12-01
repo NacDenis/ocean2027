@@ -632,7 +632,7 @@
       kicker: "En cours · Clôture le 10 janvier 2027",
       title: "Collecte de mécénat — La Trousse à Projets n° 24947",
       html: `
-        ${fact("Déjà réunis (toutes sources)", "6 459 € / 30 140 €", "Déduction fiscale", "− 60 % / − 66 %")}
+        ${fact("Déjà réunis (toutes sources)", "7 559 € / 30 140 €", "Déduction fiscale", "− 60 % / − 66 %")}
         <p>La collecte défiscalisée en ligne reste ouverte jusqu’au <strong>10 janvier 2027</strong> pour les particuliers, artisans et entreprises.</p>
         <div class="modal-actions">
           <a href="${DONATE_URL}" target="_blank" rel="noopener" class="btn btn-primary">Donner sur le dossier n° 24947 ↗</a>
