@@ -1,8 +1,8 @@
 /* ==========================================================================
-   SIGOYER 2027 — PROJET OCÉAN · MODÈLE 3K
-   Direction éditoriale haute-contraste : alternance ardoise profond (#162A35 / #102029)
+   SIGOYER 2027 — PROJET OCÉAN · ocean2027.fr
+   Feuille de styles principale : alternance ardoise profond (#162A35 / #102029)
    et papier crème (#F6F3EC), typographie Source Serif 4 + Source Sans 3,
-   accents or/ambre (#E2A558 / #A95B17), filets fins, zéro cliché IA.
+   accents ocre/ambre (#E2A558 / #A95B17).
    ========================================================================== */
 
 :root {
@@ -964,7 +964,7 @@ strong { font-weight: 600; }
 }
 .mecenes-foot p { color: var(--ink-soft); max-width: 58ch; }
 
-/* Encart discret : Affiche officielle d'Audrey (téléchargement PDF) */
+/* Encart : Affiche officielle (téléchargement PDF) */
 .affiche-strip {
   margin-top: 34px;
   padding-top: 26px;

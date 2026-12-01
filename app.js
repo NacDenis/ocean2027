@@ -1,9 +1,9 @@
 /* ==========================================================================
-   SIGOYER 2027 — PROJET OCÉAN · MODÈLE 3L
+   SIGOYER 2027 — PROJET OCÉAN · ocean2027.fr
    - Décompte vivant (jours / heures / minutes) jusqu'au 10 janvier 2027
    - Simulateur fiscal interactif (-60 % entreprises / -66 % particuliers)
    - Fenêtres surgissantes accessibles (focus piégé/rendu, verrou de scroll)
-   - Menu mobile, crédits photographiques, formulaire de contact (mailto)
+   - Menu mobile, crédits photographiques, formulaire de contact direct
    ========================================================================== */
 
 (() => {
@@ -14,54 +14,51 @@
   const FAQ_URL = "https://trousseaprojets.fr/foire-aux-questions";
 
   const PHOTOS = {
-    ceuseSnow: "assets/51c410_f58d0a31914d44b9bd558818db5ae980~mv2.jpg",
-    ceuseCorniche: "assets/51c410_b2d4fd4c6d5f4056aafae4dbf49ba52e~mv2.jpg",
-    sentier: "assets/51c410_f320dcde56db4d5c85344724088e57c6~mv2.webp",
-    estran: "assets/51c410_568f1894b53649819cd785b548db53e5~mv2.jpg",
-    carteAutocar: "assets/51c410_8b6720d638ae47db8cef802c7e997765~mv2.jpg?v=2",
+    ceuseSnow: "assets/ceuse-neige-lever-soleil.jpg",
+    ceuseCorniche: "assets/ceuse-corniche-hautes-alpes.jpg",
+    sentier: "assets/jard-sentier-littoral-foret.webp",
+    estran: "assets/jard-estran-marees.jpg",
+    carteAutocar: "assets/carte-autocar-sigoyer-jard.jpg",
     archiveRefuge: "assets/01_refuge_pre_de_la_chaumette.jpg",
-    plageJard: "assets/51c410_ad51135586a2432489d1a911ea9b2357~mv2.jpg",
-    guittiere: "assets/51c410_9fe907e89f0045b7999c2db7bf4c4156~mv2.jpg",
-    /* Photos lumineuses (CDN Wix) */
-    payre: "assets/51c410_99f36fd9fe274da0bb1688a48867c174~mv2.jpg",
-    skimboard: "assets/51c410_fe8d2fc117f645c9a37c13c61daa81f0~mv2.jpg",
-    oiseaux: "assets/51c410_7497c238940948ea8f4bba057c28b2be~mv2.jpg",
+    plageJard: "assets/jard-plage-atlantique.jpg",
+    guittiere: "assets/marais-guittiere-vendee.jpg",
+    /* Photographies du littoral vendéen */
+    payre: "assets/estuaire-payre-vendee.jpg",
+    skimboard: "assets/jard-glisse-plage-ocean.jpg",
+    oiseaux: "assets/aigrette-garzette-marais.jpg",
     phare: "assets/04_phare_grouin_du_cou_crop.jpg",
     paludier: "assets/06_paludier_recolte_sel.jpg",
     abbaye: "assets/09_abbaye_lieu_dieu_jard.jpg",
-    coast: "assets/51c410_6e58c6264a4c40538d09d8af04f4e76c~mv2.jpg",
-    marais: "assets/51c410_72e771863b8e414c81a1f2e4dbe80343~mv2.jpg",
-    kidsOcean: "assets/51c410_da9fa5e7136a4198a73a77ea92f2390a~mv2.jpeg",
-    mountain: "assets/51c410_7d59b3ca8483404eae404e497abdb00e~mv2.jpg",
+    coast: "assets/littoral-vendeen-plage-sauvage.jpg",
+    marais: "assets/marais-salants-vendee.jpg",
+    kidsOcean: "assets/enfants-plage-coucher-soleil.jpeg",
+    mountain: "assets/montagne-hautes-alpes.jpg",
     ceuseRando: "assets/03_randonnee_petite_ceuse.jpg",
     ceuseEscalade: "assets/04_escalade_blocs_hautes_alpes.jpg",
     floreAlpes: "assets/05_flore_gentianes_alpes.jpg",
     acteursChevres: "assets/06_pastoralisme_hautes_alpes.jpg",
-    vallonpierre: "assets/51c410_c4470e9ca2c64af997c34b5870d8b19b~mv2.jpg",
-    village: "assets/51c410_907fd8af2752417f96e04503ed3673f8~mv2.jpg",
-    noelKeychains: "assets/51c410_0290f56a6c2847a28193f780b799e492~mv2.jpg",
-    noelTree: "assets/51c410_1c0ac3e1e75540a8826b692fa6bda7ec~mv2.jpg",
-    croissantsBasket: "assets/51c410_912affebc75e4fdf86fc32353c649766~mv2.jpg",
-    croissantsTable: "assets/51c410_0ea0488cbd734d6eac3937622d4ef2eb~mv2.jpg",
+    vallonpierre: "assets/refuge-vallonpierre-ecrins.jpg",
+    village: "assets/village-sigoyer-hautes-alpes.jpg",
+    noelKeychains: "assets/marche-noel-porte-cles.jpg",
+    noelTree: "assets/marche-noel-sapin.jpg",
+    croissantsBasket: "assets/action-croissants-panier.jpg",
+    croissantsTable: "assets/action-croissants-petit-dejeuner.jpg",
     /* Photos réelles Sigoyer & actions (recadrées sans IA) */
-    crepesBanderole: "assets/51c410_2acae15617524880b7cc5867630270ca~mv2.jpg",
-    afficheNoel: "assets/51c410_26f6f1ff0c074a488c8cf3e209f04557~mv2.jpg",
-    afficheTombola: "assets/51c410_a462ba87a6ad4b9ea48e6165050ff020~mv2.jpg",
+    crepesBanderole: "assets/action-crepes-banderole.jpg",
+    afficheNoel: "assets/affiche-marche-noel-sigoyer.jpg",
+    afficheTombola: "assets/affiche-tombola-solidaire.jpg",
     ceuseLever: "assets/05_ceuse_lever_de_soleil.jpg",
     ecolePaysage: "assets/06_ecole_dans_paysage_ceuse.jpg",
-    sigoyerPrairie: "assets/07_sigoyer_prairie_ceuse.jpg",
-    cheminSigoyer: "assets/08_chemin_sigoyer_ceuse.jpg",
-    cantineSigoyer: "assets/51c410_1eb58f03338e40c19f2a4d970c3bf35c~mv2.jpg",
-    ecoleCour: "assets/51c410_a720597ce61e4d6280427184b54feadc~mv2.jpg",
-    ecoleFacade: "assets/51c410_a1c9eb68cc864a26b01ba9995c42eb18~mv2.jpg",
-    ceuseSigoyer: "assets/51c410_9ccf4f9d719e4adbb280f53ad4fcf639~mv2.jpg",
-    ceusePanorama: "assets/51c410_606871bec73d4faf98bf11ae0b1fc218~mv2.jpg",
-    vueCeuse: "assets/51c410_48b986c04a71495eae817c1179de59de~mv2.jpg",
+    cantineSigoyer: "assets/ecole-sigoyer-cantine.jpg",
+    ecoleCour: "assets/ecole-sigoyer-cour.jpg",
+    ecoleFacade: "assets/ecole-sigoyer-facade.jpg",
+    ceuseSigoyer: "assets/ceuse-depuis-sigoyer.jpg",
+    ceusePanorama: "assets/ceuse-panorama-vallee.jpg",
+    vueCeuse: "assets/ceuse-vue-nature.jpg",
     vueManu: "assets/00_panorama_ceuse_petite_ceuse.jpg",
     chevresCeuse: "assets/02_chevres_ceuse.jpg",
-    refugeMassif: "assets/51c410_bb44da956cbf450ab58b109de8bca7b5~mv2.jpg",
-    refugeCascade: "assets/51c410_74f857c008bb4522ac54aed779888f1d~mv2.jpg",
-    refugeRando: "assets/51c410_ddbdd6293a0444089247c3420b92df39~mv2.jpg",
+    refugeMassif: "assets/refuge-chaumette-massif.jpg",
+    refugeCascade: "assets/refuge-chaumette-cascade-pont-neige.jpg",
     /* Nos voyages d'hier — illustrations libres de droits Wikimedia Commons */
     vallonpierreLac: "assets/vallonpierre_02_lac_lauzon.jpg",
     vallonpierreSirac: "assets/vallonpierre_03_sirac.jpg",
