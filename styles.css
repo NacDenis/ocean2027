@@ -1119,9 +1119,9 @@ strong { font-weight: 600; }
 .contact h3 { font-family: var(--serif); font-size: var(--fs-h3); font-weight: 400; line-height: 1.2; color: var(--slate-deep); margin-bottom: 8px; }
 .contact-intro { color: var(--ink-soft); font-size: var(--fs-sm); margin-bottom: 18px; }
 .on-dark .contact-intro a.link,
-.contact-intro a { color: var(--slate-deep); font-weight: 600; text-decoration-color: var(--line-strong); white-space: nowrap; }
+.contact-intro a { color: var(--amber); font-weight: 600; text-decoration: underline; text-decoration-color: rgba(169, 91, 23, .40); text-underline-offset: 3px; white-space: nowrap; transition: color .2s, text-decoration-color .2s; }
 .on-dark .contact-intro a.link:hover,
-.contact-intro a:hover { color: var(--amber); text-decoration-color: currentColor; }
+.contact-intro a:hover { color: var(--slate-deep); text-decoration-color: currentColor; }
 .field { margin-bottom: 14px; }
 .field label { display: block; font-size: var(--fs-sm); font-weight: 600; color: var(--slate-deep); margin-bottom: 2px; }
 .field input, .field textarea {
