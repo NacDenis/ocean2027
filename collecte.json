@@ -12,6 +12,6 @@
     { "id": "act-noel", "label": "Marché de Noël de Sigoyer", "montant": 50 }
   ],
   "subventions": [
-    { "id": "sub-sigoyer", "label": "Subventions", "montant": 4080 }
+    { "id": "sub-total", "label": "Subventions", "montant": 5080 }
   ]
 }

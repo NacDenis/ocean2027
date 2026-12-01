@@ -133,7 +133,7 @@
   /* ---------- 1b. Jauge synchronisée (Mécénat + Actions parents + Subventions) ---------- */
   const DEFAULT_COLLECTE = {
     objectif: 30140,
-    trousseAProjets: { montant: 1280, donateurs: 4, maj: "2026-11-26 22:20" },
+    trousseAProjets: { montant: 1380, donateurs: 5, maj: "2026-11-28 01:06" },
     actionsLocales: [
       { id: "act-crepes", label: "Crêpes Pass’Montagne (03/10/2026)", montant: 488 },
       { id: "act-vanille", label: "Vanille de La Réunion", montant: 500 },
@@ -141,7 +141,7 @@
       { id: "act-noel", label: "Marché de Noël de Sigoyer", montant: 50 }
     ],
     subventions: [
-      { id: "sub-sigoyer", label: "Subventions", montant: 4080 }
+      { id: "sub-total", label: "Subventions", montant: 5080 }
     ]
   };
   let liveCollecte = DEFAULT_COLLECTE;
@@ -642,25 +642,25 @@
         </div>`
     },
     "act-tombola": {
-      kicker: "En cours · Tirage février 2027",
-      title: "Grande tombola solidaire — Agriculteurs de Sigoyer",
+      kicker: "15 décembre 2026 · Grande tombola solidaire",
+      title: "Grande tombola solidaire — Association des agricultrices",
       html: `
-        ${fact("Lots à gagner", "3 paniers de produits de nos fermes", "Prix du ticket", "2 € (100 % reversé à l’école)")}
+        ${fact("Lots à gagner", "3 paniers de produits locaux", "Prix du ticket", "2 € (100 % reversé à l’école)")}
         <div class="modal-poster">
-          ${fig(PHOTOS.afficheTombola, "Affiche de la Grande Tombola Solidaire des agriculteurs de Sigoyer et de l’association Tous pour les agricultrices", "Affiche officielle de la tombola")}
+          ${fig(PHOTOS.afficheTombola, "Affiche de la Grande Tombola Solidaire organisée par l’association des agricultrices", "Affiche officielle de la tombola")}
         </div>
-        <p>Les <strong>agriculteurs de Sigoyer</strong> et l’association <strong>« Tous pour les agricultrices »</strong> organisent une grande tombola solidaire dont <strong>toutes les recettes sont reversées à la classe océanique de l’école</strong>.</p>
-        <p><strong>Composition des paniers :</strong> légumes, fromages, charcuterie, confitures, pâtes, farine, vin, huiles essentielles, viande d’agneau, cours équestre — le tout offert par les agriculteurs.</p>
+        <p>L’<strong>association des agricultrices</strong> organise une grande tombola solidaire avec la participation, pour les <strong>trois paniers</strong>, des <strong>productrices et producteurs locaux</strong>. <strong>Toutes les recettes sont reversées à la classe océanique de l’école</strong>.</p>
+        <p><strong>Composition des paniers :</strong> légumes, fromages, charcuterie, confitures, pâtes, farine, vin, huiles essentielles, viande d’agneau, cours équestre — le tout offert par les productrices et producteurs locaux.</p>
         <div class="modal-actions">
           <a href="#contact" class="btn btn-primary" data-close-jump>Prendre des tickets ou nous écrire</a>
         </div>`
     },
     "act-mandjap": {
       kicker: "Samedi 6 février 2027 · En soirée à Sigoyer",
-      title: "Reformation des Mandjap — Concert unique",
+      title: "Reformation de Mandjap — Concert unique",
       html: `
         ${fact("Date & heure", "Sam. 6 févr. 2027 · en soirée", "Billetterie", "Précommande ou sur place")}
-        <p>Le groupe <strong>Les Mandjap</strong> se reforme spécialement pour un <strong>concert unique à Sigoyer le samedi 6 février 2027 en soirée</strong>. L’intégralité des recettes sera reversée au séjour des élèves, avec buvette et restauration assurées sur place.</p>
+        <p>Le groupe de musique <strong>Mandjap</strong> se reforme spécialement pour un <strong>concert unique à Sigoyer le samedi 6 février 2027 en soirée</strong>. L’intégralité des recettes sera reversée au séjour des élèves, avec buvette et restauration assurées sur place.</p>
         <p>Les billets pourront être pris <strong>en précommande ou directement sur place le jour du concert</strong>.</p>
         <p class="modal-note">Les modalités pratiques et l’affiche officielle seront ajoutées ici très prochainement.</p>
         <div class="modal-actions">
@@ -669,10 +669,10 @@
     },
     "act-loto": {
       kicker: "Dimanche 7 février 2027 · Salle des fêtes de Sigoyer",
-      title: "Loto solidaire — Comité des fêtes de Sigoyer",
+      title: "Loto solidaire au projet — Comité des fêtes de Sigoyer",
       html: `
         ${fact("Date & lieu", "Dim. 7 févr. 2027 · Salle des fêtes", "Organisateur", "Comité des fêtes de Sigoyer")}
-        <p>Dès le lendemain du concert des Mandjap, le <strong>Comité des fêtes de Sigoyer</strong> organise un grand <strong>loto solidaire à la salle des fêtes de Sigoyer</strong>, dont les bénéfices seront reversés au <strong>Projet Océan 2027</strong>.</p>
+        <p>Dès le lendemain du concert de Mandjap, le <strong>Comité des fêtes de Sigoyer</strong> organise un <strong>loto solidaire au projet</strong> à la salle des fêtes de Sigoyer, dont les bénéfices seront reversés au <strong>Projet Océan 2027</strong>.</p>
         <p class="modal-note">L’affiche officielle et les horaires seront ajoutés ici très prochainement.</p>`
     },
     "action-depart": {
