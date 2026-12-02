@@ -601,7 +601,7 @@
         <p>À l’issue des <strong>2 premières sessions</strong>, le gain est actuellement de <strong>163 €</strong> — merci chaleureusement à tous les gourmands du village !</p>
         <p>Pour financer leur <strong>Classe Océan</strong>, les <strong>élèves de CM de l’école de Sigoyer</strong> vous proposent de livrer directement chez vous des croissants frais en provenance de la <strong>boulangerie de La Freissinouse</strong> :</p>
         <ul>
-          <li><strong>Sessions :</strong> samedis <strong>28 novembre</strong> et <strong>5 décembre 2026</strong>.</li>
+          <li><strong>Dernière session</strong> le <strong>5 décembre 2026</strong>.</li>
           <li><strong>Secteurs livrés à domicile (~9 h / 9 h 30) :</strong> Le Villars, le Village et Saint-Laurent <em>(pas de livraison sur le secteur des Guérins)</em>.</li>
           <li><strong>Nouveauté — Retrait à la mairie :</strong> si vous habitez un secteur non couvert par le passage à domicile, vous pouvez récupérer vos croissants à <strong>9 h devant la mairie</strong>.</li>
           <li><strong>Règlement à la livraison :</strong> merci de prévoir l’appoint ou un chèque à l’ordre de la <strong>Coopérative scolaire</strong>.</li>
