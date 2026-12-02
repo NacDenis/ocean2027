@@ -47,6 +47,7 @@
     crepesBanderole: "assets/action-crepes-banderole.jpg",
     afficheNoel: "assets/affiche-marche-noel-sigoyer.jpg",
     afficheTombola: "assets/affiche-tombola-solidaire.jpg",
+    afficheBloc: "assets/affiche-bloc-session-contest-noel.jpg",
     ceuseLever: "assets/05_ceuse_lever_de_soleil.jpg",
     ecolePaysage: "assets/06_ecole_dans_paysage_ceuse.jpg",
     cantineSigoyer: "assets/ecole-sigoyer-cantine.jpg",
@@ -135,7 +136,8 @@
       { id: "act-crepes", label: "Crêpes Pass’Montagne (03/10/2026)", montant: 488 },
       { id: "act-vanille", label: "Vanille de La Réunion", montant: 500 },
       { id: "act-popcorn", label: "Pop-corn Cinévadrouille", montant: 61 },
-      { id: "act-noel", label: "Marché de Noël de Sigoyer", montant: 50 }
+      { id: "act-noel", label: "Marché de Noël de Sigoyer", montant: 197 },
+      { id: "act-croissants", label: "Croissants (2 premières sessions)", montant: 163 }
     ],
     subventions: [
       { id: "sub-total", label: "Subventions", montant: 5080 }
@@ -579,12 +581,13 @@
       kicker: "Action réalisée · Dimanche 22 novembre 2026",
       title: "Marché de Noël de Sigoyer — Objets créés par les enfants",
       html: `
-        ${fact("Argent récolté", "+ 50 €", "Lieu", "Salle des Deux Céüze · Sigoyer")}
+        ${fact("Argent récolté", "+ 197 €", "Lieu", "Salle des Deux Céüze · Sigoyer")}
         <div class="modal-duo">
           <figure>${fig(PHOTOS.noelKeychains, "Porte-clés marins fabriqués par les élèves (poulpes, requin, tortues, dauphin, poisson)", "Créations des élèves de Sigoyer")}</figure>
           <figure>${fig(PHOTOS.noelTree, "Sapin blanc décoré des suspensions en bois peintes par les enfants pour le marché de Noël", "Stand du marché de Noël de Sigoyer")}</figure>
         </div>
-        <p>Les élèves ont vendu au <strong>marché de Noël de Sigoyer</strong> les objets qu’ils avaient fabriqués en classe (porte-clés sur le thème de l’océan et décorations de Noël), ajoutant <strong>50 €</strong> à la cagnotte du voyage.</p>
+        <p>Les élèves ont vendu au <strong>marché de Noël de Sigoyer</strong> les objets qu’ils avaient fabriqués en classe (porte-clés sur le thème de l’océan et décorations de Noël), permettant de récolter <strong>197 €</strong> pour la cagnotte du voyage.</p>
+        <p class="modal-note">Un très grand merci pour tout : merci aux organisateurs, aux bénévoles, aux familles et à toutes les personnes passées soutenir les enfants !</p>
         <div class="modal-poster">
           ${fig(PHOTOS.afficheNoel, "Affiche du Marché de Noël de Sigoyer — Salle des Deux Céüze", "Affiche du marché de Noël")}
         </div>`
@@ -594,10 +597,11 @@
       title: "Vente & livraison de croissants — Boulangerie de La Freissinouse",
       html: `
         ${fig(PHOTOS.croissantsBasket, "Croissants dorés et feuilletés de boulangerie artisanale dans un panier en osier", "Illustration libre de droits")}
-        ${fact("Tarif", "2 € le croissant (min. 5 / samedi)", "Horaire", "Livraison 9 h – 9 h 30 · Mairie à 9 h")}
+        ${fact("Gain actuel (2 premières sessions)", "+ 163 €", "Tarif & horaire", "2 € / croissant (min. 5) · 9 h")}
+        <p>À l’issue des <strong>2 premières sessions</strong>, le gain est actuellement de <strong>163 €</strong> — merci chaleureusement à tous les gourmands du village !</p>
         <p>Pour financer leur <strong>Classe Océan</strong>, les <strong>élèves de CM de l’école de Sigoyer</strong> vous proposent de livrer directement chez vous des croissants frais en provenance de la <strong>boulangerie de La Freissinouse</strong> :</p>
         <ul>
-          <li><strong>Prochaines dates :</strong> samedi <strong>28 novembre</strong> (commandes jusqu’au mercredi à 12 h) et samedi <strong>5 décembre 2026</strong>.</li>
+          <li><strong>Sessions :</strong> samedis <strong>28 novembre</strong> et <strong>5 décembre 2026</strong>.</li>
           <li><strong>Secteurs livrés à domicile (~9 h / 9 h 30) :</strong> Le Villars, le Village et Saint-Laurent <em>(pas de livraison sur le secteur des Guérins)</em>.</li>
           <li><strong>Nouveauté — Retrait à la mairie :</strong> si vous habitez un secteur non couvert par le passage à domicile, vous pouvez récupérer vos croissants à <strong>9 h devant la mairie</strong>.</li>
           <li><strong>Règlement à la livraison :</strong> merci de prévoir l’appoint ou un chèque à l’ordre de la <strong>Coopérative scolaire</strong>.</li>
@@ -606,17 +610,31 @@
     },
     "action-bloc": {
       kicker: "Prochain rendez-vous · Vendredi 4 décembre",
-      title: "Soirée Tourtons & crêpes à Bloc Session Gap",
+      title: "Contest de Noël à Bloc Session Gap — Crêpes, falafels & tourtons",
       html: `
         ${fact("Date & heure", "Ven. 4 déc. · 18 h 30", "Lieu", "Bloc Session Gap (Tokoro)")}
-        <p><strong>Ne mangez pas avant de venir !</strong> L’association de parents Planète Mômes tient un stand gourmand à <strong>Bloc Session Gap</strong>.</p>
+        <div class="modal-poster">
+          ${fig(PHOTOS.afficheBloc, "Affiche du Contest de Noël à Bloc Session Gap — Vente de crêpes, tourtons et falafels sans gluten au profit de la classe océan de Sigoyer", "Affiche Contest de Noël — Bloc Session Gap")}
+        </div>
+        <p><strong>Ne mangez pas avant de venir !</strong> À l’occasion du <strong>Contest de Noël à Bloc Session Gap</strong>, tout sera prêt pour vous régaler avec de bons <strong>produits locaux</strong> préparés au profit de la classe océan de nos petits Sigoyards.</p>
+        <p><strong>Venez nombreux encourager et soutenir les grimpeurs et grimpeuses !</strong></p>
         <ul>
-          <li><strong>Horaires :</strong> soirée à partir de 18 h 30.</li>
-          <li><strong>Adresse :</strong> 24 route des Fauvins, 05000 Gap (zone Tokoro).</li>
-          <li><strong>Au menu :</strong> tourtons du Champsaur chauds et crêpes maison, sur place ou à emporter.</li>
+          <li><strong>Au menu :</strong> crêpes sucrées (<strong>2 €</strong>), sachets de tourtons du Champsaur (<strong>5 €</strong>) et assiettes de 5 falafels <strong>sans gluten</strong> + sauce (<strong>5 €</strong>).</li>
+          <li><strong>Horaires :</strong> vendredi 4 décembre à partir de <strong>18 h 30</strong>.</li>
+          <li><strong>Adresse :</strong> Bloc Session Gap — <strong>24 route des Fauvins, 05000 Gap</strong> (zone Tokoro).</li>
+          <li><strong>Coordonnées GPS :</strong> <code>44.563583° N, 6.101057° E</code> (44° 33′ 48.9″ N · 6° 06′ 03.8″ E).</li>
           <li><strong>Objectif :</strong> 100 % des bénéfices reversés au Projet Océan 2027.</li>
         </ul>
-        <p class="modal-note">Le flyer officiel de la soirée sera ajouté ici très prochainement.</p>`
+        <div class="modal-map">
+          <iframe title="Plan d’accès Bloc Session Gap — 24 route des Fauvins, 05000 Gap" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.openstreetmap.org/export/embed.html?bbox=6.0935%2C44.5595%2C6.1086%2C44.5676&amp;layer=mapnik&amp;marker=44.563583%2C6.101057"></iframe>
+          <div class="modal-map-bar">
+            <span>24 route des Fauvins, 05000 Gap · GPS 44.563583, 6.101057</span>
+            <span class="modal-map-links">
+              <a href="https://www.google.com/maps/search/?api=1&amp;query=44.563583,6.101057" target="_blank" rel="noopener">Google Maps ↗</a>
+              <a href="https://www.openstreetmap.org/?mlat=44.563583&amp;mlon=6.101057#map=16/44.563583/6.101057" target="_blank" rel="noopener">OpenStreetMap ↗</a>
+            </span>
+          </div>
+        </div>`
     },
     "act-sapins": {
       kicker: "À compter de début décembre 2026",
@@ -632,7 +650,7 @@
       kicker: "En cours · Clôture le 10 janvier 2027",
       title: "Collecte de mécénat — La Trousse à Projets n° 24947",
       html: `
-        ${fact("Déjà réunis (toutes sources)", "7 559 € / 30 140 €", "Déduction fiscale", "− 60 % / − 66 %")}
+        ${fact("Déjà réunis (toutes sources)", "7 869 € / 30 140 €", "Déduction fiscale", "− 60 % / − 66 %")}
         <p>La collecte défiscalisée en ligne reste ouverte jusqu’au <strong>10 janvier 2027</strong> pour les particuliers, artisans et entreprises.</p>
         <div class="modal-actions">
           <a href="${DONATE_URL}" target="_blank" rel="noopener" class="btn btn-primary">Donner sur le dossier n° 24947 ↗</a>

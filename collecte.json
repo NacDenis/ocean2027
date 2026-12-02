@@ -9,7 +9,8 @@
     { "id": "act-crepes", "label": "Crêpes Pass’Montagne (03/10/2026)", "montant": 488 },
     { "id": "act-vanille", "label": "Vanille de La Réunion", "montant": 500 },
     { "id": "act-popcorn", "label": "Pop-corn Cinévadrouille", "montant": 61 },
-    { "id": "act-noel", "label": "Marché de Noël de Sigoyer", "montant": 50 }
+    { "id": "act-noel", "label": "Marché de Noël de Sigoyer", "montant": 197 },
+    { "id": "act-croissants", "label": "Croissants (2 premières sessions)", "montant": 163 }
   ],
   "subventions": [
     { "id": "sub-total", "label": "Subventions", "montant": 5080 }
