@@ -611,28 +611,157 @@
     "action-bloc": {
       kicker: "Prochain rendez-vous · Vendredi 4 décembre",
       title: "Contest de Noël à Bloc Session Gap — Crêpes, falafels & tourtons",
+      theme: "modal--bloc",
       html: `
-        ${fact("Date & heure", "Ven. 4 déc. · 18 h 30", "Lieu", "Bloc Session Gap (Tokoro)")}
-        <div class="modal-poster">
-          ${fig(PHOTOS.afficheBloc, "Affiche du Contest de Noël à Bloc Session Gap — Vente de crêpes, tourtons et falafels sans gluten au profit de la classe océan de Sigoyer", "Affiche Contest de Noël — Bloc Session Gap")}
-        </div>
-        <p><strong>Ne mangez pas avant de venir !</strong> À l’occasion du <strong>Contest de Noël à Bloc Session Gap</strong>, tout sera prêt pour vous régaler avec de bons <strong>produits locaux</strong> préparés au profit de la classe océan de nos petits Sigoyards.</p>
-        <p><strong>Venez nombreux encourager et soutenir les grimpeurs et grimpeuses !</strong></p>
-        <ul>
-          <li><strong>Au menu :</strong> crêpes sucrées (<strong>2 €</strong>), sachets de tourtons du Champsaur (<strong>5 €</strong>) et assiettes de 5 falafels <strong>sans gluten</strong> + sauce (<strong>5 €</strong>).</li>
-          <li><strong>Horaires :</strong> vendredi 4 décembre à partir de <strong>18 h 30</strong>.</li>
-          <li><strong>Adresse :</strong> Bloc Session Gap — <strong>24 route des Fauvins, 05000 Gap</strong> (zone Tokoro).</li>
-          <li><strong>Coordonnées GPS :</strong> <code>44.563583° N, 6.101057° E</code> (44° 33′ 48.9″ N · 6° 06′ 03.8″ E).</li>
-          <li><strong>Objectif :</strong> 100 % des bénéfices reversés au Projet Océan 2027.</li>
-        </ul>
-        <div class="modal-map">
-          <iframe title="Plan d’accès Bloc Session Gap — 24 route des Fauvins, 05000 Gap" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.openstreetmap.org/export/embed.html?bbox=6.0935%2C44.5595%2C6.1086%2C44.5676&amp;layer=mapnik&amp;marker=44.563583%2C6.101057"></iframe>
-          <div class="modal-map-bar">
-            <span>24 route des Fauvins, 05000 Gap · GPS 44.563583, 6.101057</span>
-            <span class="modal-map-links">
-              <a href="https://www.google.com/maps/search/?api=1&amp;query=44.563583,6.101057" target="_blank" rel="noopener">Google Maps ↗</a>
-              <a href="https://www.openstreetmap.org/?mlat=44.563583&amp;mlon=6.101057#map=16/44.563583/6.101057" target="_blank" rel="noopener">OpenStreetMap ↗</a>
+        <svg class="bloc-watermark" viewBox="0 0 740 1180" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <!-- Facettes architecturales du mur de bloc en dévers -->
+          <polygon points="0,50 220,185 130,505 0,590" fill="#163C6B" fill-opacity="0.06" stroke="#163C6B" stroke-opacity="0.16" stroke-width="1.5"/>
+          <polygon points="0,590 130,505 220,775 80,1045 0,1095" fill="#163C6B" fill-opacity="0.075" stroke="#163C6B" stroke-opacity="0.17" stroke-width="1.5"/>
+          <polygon points="220,185 285,305 130,505" fill="#163C6B" fill-opacity="0.035" stroke="#163C6B" stroke-opacity="0.12" stroke-width="1.2"/>
+          <polygon points="740,40 520,180 610,495 740,580" fill="#163C6B" fill-opacity="0.06" stroke="#163C6B" stroke-opacity="0.16" stroke-width="1.5"/>
+          <polygon points="740,580 610,495 520,775 660,1045 740,1095" fill="#163C6B" fill-opacity="0.075" stroke="#163C6B" stroke-opacity="0.17" stroke-width="1.5"/>
+          <polygon points="520,180 455,305 610,495" fill="#163C6B" fill-opacity="0.035" stroke="#163C6B" stroke-opacity="0.12" stroke-width="1.2"/>
+
+          <!-- Prises saisies par les 2 grimpeurs (gauche) -->
+          <path d="M132,332 C142,324 156,327 157,336 C158,344 145,349 135,345 C128,342 127,336 132,332 Z" fill="#142C42" fill-opacity="0.22"/>
+          <path d="M120,446 C131,440 143,445 142,453 C141,460 128,463 120,458 C115,455 115,449 120,446 Z" fill="#142C42" fill-opacity="0.22"/>
+          <path d="M150,554 C162,548 175,554 174,563 C173,571 159,573 150,567 C144,563 144,557 150,554 Z" fill="#142C42" fill-opacity="0.22"/>
+          <path d="M168,696 C181,690 194,697 192,706 C190,713 176,715 167,709 C162,705 162,699 168,696 Z" fill="#142C42" fill-opacity="0.2"/>
+
+          <!-- Prises saisies par la grimpeuse (droite) -->
+          <path d="M582,318 C593,311 607,315 606,324 C605,332 591,336 581,331 C575,328 575,322 582,318 Z" fill="#142C42" fill-opacity="0.22"/>
+          <path d="M586,432 C598,426 610,431 609,439 C608,446 595,449 586,444 C581,441 581,435 586,432 Z" fill="#142C42" fill-opacity="0.22"/>
+          <path d="M558,546 C570,540 583,546 582,555 C581,563 567,565 558,559 C552,555 552,549 558,546 Z" fill="#142C42" fill-opacity="0.22"/>
+          <path d="M538,686 C551,680 564,687 562,696 C560,703 546,705 537,699 C532,695 532,689 538,686 Z" fill="#142C42" fill-opacity="0.2"/>
+
+          <!-- GRIMPEUR GAUCHE (100 % original) : traction en dévers fort, corps cambré, genou haut & pied en pointe, sac à magnésie -->
+          <path fill="#142C42" fill-opacity="0.18" d="
+            M139,336
+            C143,332 149,335 148,342
+            C147,352 142,366 135,382
+            C128,399 121,416 115,432
+            C118,434 123,438 126,445
+            C130,446 134,448 134,452
+            C134,457 126,460 119,459
+            C110,458 102,456 96,458
+            C99,468 104,480 109,492
+            C113,502 117,510 120,516
+            C130,509 141,507 148,512
+            C156,518 158,530 157,544
+            C157,550 158,555 162,558
+            C166,561 164,568 156,568
+            C148,568 142,562 141,554
+            C139,545 141,534 139,527
+            C134,527 125,535 117,545
+            C121,558 130,578 141,600
+            C153,623 166,650 175,674
+            C178,682 182,691 187,696
+            C192,700 189,708 180,708
+            C171,708 164,701 160,690
+            C152,668 138,638 124,612
+            C111,588 99,567 90,554
+            C79,548 70,538 66,527
+            C60,528 54,524 55,517
+            C56,512 60,509 64,509
+            C58,494 52,477 48,461
+            C44,447 45,436 51,428
+            C41,423 35,413 38,402
+            C41,391 52,386 63,389
+            C73,392 79,402 77,412
+            C84,413 92,414 99,412
+            C107,395 116,374 125,356
+            C130,346 134,339 139,336 Z
+          "/>
+
+          <!-- GRIMPEUSE DROITE (100 % originale) : suspension dynamique en dévers, queue de cheval, pied haut sur prise, jambe arrière en tension -->
+          <path fill="#142C42" fill-opacity="0.18" d="
+            M595,321
+            C591,317 585,320 586,327
+            C587,338 593,353 600,370
+            C607,388 614,405 620,421
+            C616,423 611,427 608,434
+            C603,435 599,437 599,441
+            C599,446 607,449 615,448
+            C624,447 632,445 638,448
+            C635,458 629,471 624,484
+            C620,494 616,502 613,509
+            C603,502 592,500 585,505
+            C577,511 575,523 576,537
+            C576,543 574,548 570,551
+            C566,554 568,561 576,561
+            C584,561 590,555 591,547
+            C593,538 591,527 593,520
+            C599,520 608,528 616,539
+            C612,553 602,573 590,595
+            C577,618 564,644 555,668
+            C552,676 548,684 543,689
+            C538,693 541,701 550,701
+            C559,701 566,694 570,683
+            C579,661 593,632 608,606
+            C621,582 633,561 642,548
+            C653,542 661,532 665,521
+            C671,522 676,518 675,511
+            C674,506 670,503 666,503
+            C672,488 678,471 682,455
+            C686,441 685,429 679,421
+            C687,420 697,424 704,434
+            C707,438 702,442 697,438
+            C692,433 686,430 680,430
+            C689,424 694,414 691,403
+            C688,392 677,387 666,390
+            C657,393 651,403 653,413
+            C646,414 639,414 632,411
+            C624,394 615,373 606,354
+            C601,343 599,326 595,321 Z
+          "/>
+        </svg>
+        <div class="bloc-inner">
+          ${fact("Date & heure", "Ven. 4 déc. · dès 18 h", "Lieu", "Bloc Session Gap (Tokoro)")}
+          <div class="bloc-banderole" role="note" aria-label="De l’énergie pour les bras, avec de bons produits locaux">
+            <svg viewBox="0 0 760 118" xmlns="http://www.w3.org/2000/svg">
+              <polygon points="6,30 64,30 64,104 6,104 24,67" fill="#0F2D4A" stroke="#10202C" stroke-width="2.4"/>
+              <polygon points="754,30 696,30 696,104 754,104 736,67" fill="#0F2D4A" stroke="#10202C" stroke-width="2.4"/>
+              <polygon points="48,88 64,104 64,88" fill="#081829"/>
+              <polygon points="712,88 696,104 696,88" fill="#081829"/>
+              <path d="M48,14 Q380,2 712,14 L712,88 Q380,76 48,88 Z" fill="#174475" stroke="#10202C" stroke-width="2.6"/>
+              <path d="M55,20 Q380,9 705,20 L705,82 Q380,71 55,82 Z" fill="none" stroke="#F4B86A" stroke-width="1.5"/>
+              <text x="380" y="45" text-anchor="middle" font-family="'Source Serif 4', Georgia, serif" font-size="29" font-weight="700" fill="#FFF7E8">De l’énergie pour les bras,</text>
+              <text x="380" y="74" text-anchor="middle" font-family="'Source Serif 4', Georgia, serif" font-size="29" font-weight="700" fill="#FFE0A6">avec de bons produits locaux</text>
+            </svg>
+          </div>
+          <div class="modal-poster">
+            ${fig(PHOTOS.afficheBloc, "Affiche du Contest de Noël à Bloc Session Gap — Vente de crêpes, tourtons et falafels sans gluten au profit de la classe océan de Sigoyer", "Affiche Contest de Noël — Bloc Session Gap")}
+          </div>
+          <div class="bloc-lead">
+            <p>À l’occasion du <strong>Contest de Noël à Bloc Session Gap</strong>, tout sera prêt pour vous régaler avec de bons <strong>produits locaux</strong> préparés au profit de la classe océan de nos petits Sigoyards.</p>
+            <p class="bloc-cheer">Venez nombreux encourager et soutenir les grimpeurs et grimpeuses&nbsp;!</p>
+          </div>
+          <ul>
+            <li><strong>Au menu :</strong> crêpes sucrées (<strong>2 €</strong>), sachets de tourtons du Champsaur (<strong>5 €</strong>) et assiettes de 5 falafels <strong>sans gluten</strong> + sauce (<strong>5 €</strong>).</li>
+            <li><strong>Horaires :</strong> vendredi 4 décembre à compter de <strong>18 h</strong>.</li>
+            <li><strong>Adresse :</strong> Bloc Session Gap — <strong>24 route des Fauvins, 05000 Gap</strong> (zone Tokoro).</li>
+            <li><strong>Coordonnées GPS :</strong> <code>44.563583° N, 6.101057° E</code> (44° 33′ 48.9″ N · 6° 06′ 03.8″ E).</li>
+            <li><strong>Objectif :</strong> 100 % des bénéfices reversés au Projet Océan 2027.</li>
+          </ul>
+          <a class="bloc-fb-card" href="https://www.facebook.com/bs9gap/?locale=fr_FR" target="_blank" rel="noopener noreferrer">
+            <span class="bloc-fb-ico" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 21v-7.5h2.5l.4-3h-2.9V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4c-.3 0-1.3-.1-2.4-.1-2.4 0-4 1.4-4 4.1v2.1H7.7v3h2.5V21h3.3z"/></svg>
             </span>
+            <span class="bloc-fb-txt">
+              <span class="bloc-fb-kicker">Actu &amp; ambiance de la salle</span>
+              <strong>Suivre le Contest de Noël sur Bloc Session Gap</strong>
+            </span>
+            <span class="bloc-fb-pill">Facebook ↗</span>
+          </a>
+          <div class="modal-map">
+            <iframe title="Plan d’accès Bloc Session Gap — 24 route des Fauvins, 05000 Gap" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=Bloc+Session+Gap,+24+route+des+Fauvins,+05000+Gap&amp;t=&amp;z=15&amp;ie=UTF8&amp;iwloc=&amp;output=embed"></iframe>
+            <div class="modal-map-bar">
+              <span>24 route des Fauvins, 05000 Gap · GPS 44.563583, 6.101057</span>
+              <span class="modal-map-links">
+                <a href="https://www.google.com/maps/search/?api=1&amp;query=44.563583,6.101057" target="_blank" rel="noopener noreferrer">Google Maps ↗</a>
+                <a href="https://www.openstreetmap.org/?mlat=44.563583&amp;mlon=6.101057#map=16/44.563583/6.101057" target="_blank" rel="noopener noreferrer">OpenStreetMap ↗</a>
+              </span>
+            </div>
           </div>
         </div>`
     },
@@ -740,6 +869,7 @@
     const data = MODALS[key];
     if (!data || !backdrop) return;
     lastTrigger = trigger || document.activeElement;
+    if (dialog) dialog.className = data.theme ? "modal " + data.theme : "modal";
     mKicker.textContent = data.kicker;
     mTitle.textContent = data.title;
     mBody.innerHTML = data.html;

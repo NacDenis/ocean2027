@@ -1254,6 +1254,165 @@ strong { font-weight: 600; }
 .modal-map-links { display: flex; gap: 14px; }
 .modal-map-links a { color: var(--amber); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
 .modal-map-links a:hover { color: var(--slate-deep); }
+
+/* Thème dédié Bloc Session (pierre minérale chic + filigrane escalade + banderole) */
+.modal--bloc {
+  background: linear-gradient(180deg, #EEECE6 0%, #E3E0D8 100%);
+  color: #1B2730;
+  border-top: 3px solid #174475;
+}
+.modal--bloc .modal-head {
+  background: rgba(238, 236, 230, 0.97);
+  border-bottom-color: rgba(27, 39, 48, 0.14);
+}
+.modal--bloc .modal-kicker { color: #A95B17; }
+.modal--bloc .modal-head h3 { color: #16242E; }
+.modal--bloc .modal-close { color: #2D3E4A; border-bottom-color: rgba(27, 39, 48, 0.28); }
+.modal--bloc .modal-close:hover { color: #A95B17; border-bottom-color: #A95B17; }
+.modal--bloc .modal-body {
+  position: relative;
+  overflow: hidden;
+}
+.bloc-watermark {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+  z-index: 0;
+}
+.bloc-inner {
+  position: relative;
+  z-index: 1;
+}
+.modal--bloc .modal-fact {
+  border-top-color: #174475;
+  border-bottom-color: rgba(27, 39, 48, 0.16);
+}
+.modal--bloc .modal-fact span { color: #4C5B66; }
+.modal--bloc .modal-fact strong { color: #162836; }
+.bloc-banderole {
+  margin: 0 -10px 16px;
+}
+.bloc-banderole svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 4px 10px rgba(16, 32, 44, 0.2));
+}
+.bloc-lead {
+  margin: 6px 0 18px;
+}
+.bloc-lead p {
+  font-family: var(--serif);
+  font-size: 1.15rem;
+  line-height: 1.48;
+  color: #16242E;
+  margin-bottom: 10px;
+}
+.bloc-lead p.bloc-cheer {
+  margin-top: 14px;
+  margin-bottom: 0;
+  text-align: center;
+  font-size: 1.26rem;
+  font-weight: 700;
+  line-height: 1.35;
+  color: #174475;
+}
+.modal--bloc .modal-poster img {
+  max-height: 500px;
+  border-radius: 8px;
+  border: 2px solid rgba(255, 255, 255, 0.9);
+  box-shadow: 0 14px 34px rgba(22, 36, 46, 0.2);
+  background: transparent;
+}
+.modal--bloc .credit { color: #54626D; }
+.modal--bloc p, .modal--bloc li { color: #1E2E3A; }
+.modal--bloc strong { color: #10202C; }
+.modal--bloc code {
+  background: rgba(23, 68, 117, 0.09);
+  padding: 2px 6px;
+  border-radius: 3px;
+  color: #143B66;
+  font-size: 0.9em;
+}
+.modal--bloc ul { border-top-color: rgba(27, 39, 48, 0.16); }
+.modal--bloc li { border-bottom-color: rgba(27, 39, 48, 0.12); }
+.modal--bloc .modal-map {
+  border-color: rgba(27, 39, 48, 0.2);
+  border-radius: 6px;
+  box-shadow: 0 6px 18px rgba(22, 36, 46, 0.1);
+}
+.modal--bloc .modal-map-bar {
+  background: #F4F2EC;
+  border-top-color: rgba(27, 39, 48, 0.14);
+  color: #364754;
+}
+.modal--bloc .modal-map-links a { color: #174475; }
+.modal--bloc .modal-map-links a:hover { color: #A95B17; }
+.bloc-fb-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 20px 0 8px;
+  padding: 14px 18px;
+  background: linear-gradient(135deg, #174475 0%, #102F52 100%);
+  border: 1px solid rgba(244, 184, 106, 0.45);
+  border-radius: 8px;
+  text-decoration: none;
+  color: #FFFFFF;
+  box-shadow: 0 8px 22px rgba(16, 47, 82, 0.22);
+  transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+}
+.bloc-fb-card:hover {
+  transform: translateY(-2px);
+  border-color: #F4B86A;
+  box-shadow: 0 12px 26px rgba(16, 47, 82, 0.3);
+}
+.bloc-fb-ico {
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(244, 184, 106, 0.55);
+  color: #FFE0A6;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.bloc-fb-ico svg { width: 22px; height: 22px; }
+.bloc-fb-txt { flex: 1; min-width: 0; }
+.bloc-fb-kicker {
+  display: block;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: #F4B86A;
+  font-weight: 600;
+  margin-bottom: 2px;
+}
+.bloc-fb-txt strong {
+  display: block;
+  font-family: var(--serif);
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: #FFFFFF;
+  line-height: 1.25;
+}
+.bloc-fb-pill {
+  flex-shrink: 0;
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: #F4B86A;
+  color: #102840;
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  transition: background-color .18s ease;
+}
+.bloc-fb-card:hover .bloc-fb-pill { background: #FFE0A6; }
 .trip-entry { padding: 22px 0 6px; border-top: 1px solid var(--line-strong); margin-top: 18px; }
 .trip-entry:first-of-type { margin-top: 6px; }
 .trip-date { display: block; font-size: var(--fs-xs); font-weight: 600; font-variant-caps: all-small-caps; letter-spacing: .08em; color: var(--amber); margin-bottom: 4px; }
