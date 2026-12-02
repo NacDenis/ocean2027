@@ -593,7 +593,7 @@
         </div>`
     },
     "act-croissants": {
-      kicker: "Action en cours · Samedis 28 nov. & 5 déc. 2026",
+      kicker: "Dernière session · Samedi 5 décembre 2026",
       title: "Vente & livraison de croissants — Boulangerie de La Freissinouse",
       html: `
         ${fig(PHOTOS.croissantsBasket, "Croissants dorés et feuilletés de boulangerie artisanale dans un panier en osier", "Illustration libre de droits")}
