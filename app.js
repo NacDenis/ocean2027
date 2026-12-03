@@ -716,7 +716,7 @@
           "/>
         </svg>
         <div class="bloc-inner">
-          ${fact("Date & heure", "Ven. 4 déc. · dès 18 h", "Lieu", "Bloc Session Gap (Tokoro)")}
+          ${fact("Date", "Vendredi 4 décembre 2026", "Lieu", "Bloc Session Gap (Tokoro)")}
           <div class="bloc-banderole" role="note" aria-label="De l’énergie pour les bras, avec de bons produits locaux">
             <svg viewBox="0 0 760 118" xmlns="http://www.w3.org/2000/svg">
               <polygon points="6,30 64,30 64,104 6,104 24,67" fill="#0F2D4A" stroke="#10202C" stroke-width="2.4"/>
@@ -738,7 +738,7 @@
           </div>
           <ul>
             <li><strong>Au menu :</strong> crêpes sucrées (<strong>2 €</strong>), sachets de tourtons du Champsaur (<strong>5 €</strong>) et assiettes de 5 falafels <strong>sans gluten</strong> + sauce (<strong>5 €</strong>).</li>
-            <li><strong>Horaires :</strong> vendredi 4 décembre à compter de <strong>18 h</strong>.</li>
+            <li><strong>Date :</strong> vendredi <strong>4 décembre 2026</strong>.</li>
             <li><strong>Adresse :</strong> Bloc Session Gap — <strong>24 route des Fauvins, 05000 Gap</strong> (zone Tokoro).</li>
             <li><strong>Coordonnées GPS :</strong> <code>44.563583° N, 6.101057° E</code> (44° 33′ 48.9″ N · 6° 06′ 03.8″ E).</li>
             <li><strong>Objectif :</strong> 100 % des bénéfices reversés au Projet Océan 2027.</li>
