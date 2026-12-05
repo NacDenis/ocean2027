@@ -128,6 +128,87 @@
   updateCountdown();
   setInterval(updateCountdown, 30000);
 
+  /* ---------- 1a. Automatisme des actions & "Prochain rendez-vous" selon la date ---------- */
+  function updateEventsByDate() {
+    const items = Array.from(document.querySelectorAll("#frise .cal-item[data-event-end]"));
+    if (!items.length) return;
+    const now = Date.now();
+    const upcoming = [];
+
+    items.forEach((li) => {
+      const endMs = new Date(li.getAttribute("data-event-end")).getTime();
+      const isGoal = li.classList.contains("is-goal");
+      const existingFlag = li.querySelector(".cal-flag");
+      if (existingFlag) existingFlag.remove();
+
+      if (!Number.isNaN(endMs) && now > endMs) {
+        li.classList.remove("is-next", "is-live");
+        li.classList.add("is-done");
+        const monthEl = li.querySelector(".cal-month");
+        if (monthEl && !/réalisée/i.test(monthEl.textContent)) {
+          monthEl.textContent = "Réalisée";
+        }
+      } else {
+        li.classList.remove("is-done", "is-next");
+        if (!isGoal) li.classList.add("is-live");
+        upcoming.push(li);
+      }
+    });
+
+    const nextBtn = document.getElementById("next-event-btn");
+    const nextNote = document.getElementById("next-event-note");
+    const nextKicker = document.getElementById("next-event-kicker");
+
+    if (upcoming.length > 0) {
+      const next = upcoming[0];
+      if (!next.classList.contains("is-goal")) {
+        next.classList.remove("is-live");
+        next.classList.add("is-next");
+      }
+      const body = next.querySelector(".cal-body");
+      if (body) {
+        const flag = document.createElement("span");
+        flag.className = "cal-flag";
+        flag.textContent = "Prochain rendez-vous";
+        body.insertBefore(flag, body.firstChild);
+      }
+
+      if (nextBtn) {
+        const openBtn = next.querySelector(".cal-open[data-modal]");
+        const modalKey = openBtn ? openBtn.getAttribute("data-modal") : "";
+        const label = next.getAttribute("data-next-label") || (openBtn ? openBtn.textContent.trim() : "");
+        if (modalKey) nextBtn.setAttribute("data-modal", modalKey);
+        if (label) nextBtn.textContent = label;
+      }
+
+      if (nextNote) {
+        const rest = upcoming
+          .slice(1, 4)
+          .map((el) => el.getAttribute("data-short-label"))
+          .filter(Boolean);
+        if (rest.length > 1) {
+          const last = rest.pop();
+          nextNote.textContent = `À suivre également : ${rest.join(", ")} et ${last}.`;
+        } else if (rest.length === 1) {
+          nextNote.textContent = `À suivre également : ${rest[0]}.`;
+        } else {
+          nextNote.textContent = "Dernière grande étape avant le départ vers l’Atlantique !";
+        }
+      }
+    } else {
+      if (nextKicker) nextKicker.textContent = "Projet Océan 2027";
+      if (nextBtn) {
+        nextBtn.setAttribute("data-modal", "action-depart");
+        nextBtn.textContent = "Séjour à Jard-sur-Mer réalisé — Un grand merci à tous !";
+      }
+      if (nextNote) {
+        nextNote.textContent = "Toutes les actions du calendrier ont été menées à bien grâce à votre mobilisation.";
+      }
+    }
+  }
+  updateEventsByDate();
+  setInterval(updateEventsByDate, 600000);
+
   /* ---------- 1b. Jauge synchronisée (Mécénat + Actions parents + Subventions) ---------- */
   const DEFAULT_COLLECTE = {
     objectif: 30140,

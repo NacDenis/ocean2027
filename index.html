@@ -171,14 +171,14 @@
           </div>
         </div>
 
-        <!-- Pilier 3 : Actions en cours -->
+        <!-- Pilier 3 : Actions en cours (mis à jour automatiquement selon la date du jour) -->
         <div class="pillar">
           <div>
-            <span class="pillar-label smallcaps">Prochain rendez-vous</span>
+            <span class="pillar-label smallcaps" id="next-event-kicker">Prochain rendez-vous</span>
             <p class="pillar-event">
-              <button type="button" class="pillar-event-btn" data-modal="action-bloc">Ven. 4 décembre — Contest de Noël à Bloc Session Gap</button>
+              <button type="button" class="pillar-event-btn" id="next-event-btn" data-modal="act-tombola">Mar. 15 décembre — Tirage de la grande tombola solidaire</button>
             </p>
-            <p class="pillar-note">En cours également : livraison de croissants (28 nov. &amp; 5 déc.), tombola, concert des Mandjap (6 févr.) et loto (7 févr.).</p>
+            <p class="pillar-note" id="next-event-note">À suivre également : clôture des dons en ligne (10 janv.), concert des Mandjap (6 févr.) et loto solidaire (7 févr.).</p>
           </div>
           <div class="pillar-actions">
             <a href="#frise" class="link">Toutes les actions des parents</a>
@@ -493,24 +493,23 @@
             </div>
           </li>
 
-          <li class="cal-item is-next">
+          <li class="cal-item is-done" data-event-end="2026-12-04T23:59:59+01:00" data-next-label="Ven. 4 décembre — Contest de Noël à Bloc Session Gap" data-short-label="Contest de Noël à Bloc Session Gap (4 déc.)">
             <div class="cal-date">
               <span class="cal-day num">4</span>
               <span class="cal-month">déc. 2026</span>
             </div>
             <span class="cal-mark" aria-hidden="true"></span>
             <div class="cal-body">
-              <span class="cal-flag">Prochain rendez-vous</span>
               <h3><button type="button" class="cal-open" data-modal="action-bloc">Contest de Noël à Bloc Session Gap — Crêpes, falafels &amp; tourtons</button></h3>
               <p>Ne mangez pas avant de venir ! Au 24 route des Fauvins (Gap, zone Tokoro), tout sera prêt pour vous régaler avec des produits locaux (crêpes, falafels sans gluten et tourtons). Venez nombreux encourager et soutenir les grimpeurs et grimpeuses !</p>
               <button type="button" class="cal-more" data-modal="action-bloc">Voir l’affiche, le plan &amp; les infos pratiques</button>
             </div>
           </li>
 
-          <li class="cal-item is-live">
+          <li class="cal-item is-done" data-event-end="2026-12-05T12:00:00+01:00" data-next-label="Sam. 5 décembre, 9 h — Dernière livraison de croissants" data-short-label="dernière livraison de croissants (5 déc.)">
             <div class="cal-date">
               <span class="cal-day cal-day--word">5 déc. 2026</span>
-              <span class="cal-month">Dernière · 9 h</span>
+              <span class="cal-month">Réalisée</span>
               <span class="cal-gain">+ 163 €</span>
             </div>
             <span class="cal-mark" aria-hidden="true"></span>
@@ -521,20 +520,21 @@
             </div>
           </li>
 
-          <li class="cal-item is-live">
+          <li class="cal-item is-next" data-event-end="2026-12-15T23:59:59+01:00" data-next-label="Mar. 15 décembre — Tirage de la grande tombola solidaire" data-short-label="tombola solidaire (15 déc.)">
             <div class="cal-date">
               <span class="cal-day num">15</span>
               <span class="cal-month">déc. 2026</span>
             </div>
             <span class="cal-mark" aria-hidden="true"></span>
             <div class="cal-body">
+              <span class="cal-flag">Prochain rendez-vous</span>
               <h3><button type="button" class="cal-open" data-modal="act-tombola">Grande tombola solidaire — Association des agricultrices &amp; producteurs locaux</button></h3>
               <p>Organisée par l’association des agricultrices avec la participation, pour les trois paniers de produits locaux, des productrices et producteurs locaux (2 € le ticket, 100 % des recettes reversées à l’école).</p>
               <button type="button" class="cal-more" data-modal="act-tombola">Voir l’affiche &amp; les lots</button>
             </div>
           </li>
 
-          <li class="cal-item is-live">
+          <li class="cal-item is-live" data-event-end="2027-01-10T23:59:59+01:00" data-next-label="Dim. 10 janvier 2027 — Clôture des dons en ligne (La Trousse à Projets)" data-short-label="clôture des dons en ligne (10 janv.)">
             <div class="cal-date">
               <span class="cal-day num">10</span>
               <span class="cal-month">janv. 2027</span>
@@ -547,7 +547,7 @@
             </div>
           </li>
 
-          <li class="cal-item is-live">
+          <li class="cal-item is-live" data-event-end="2027-02-06T23:59:59+01:00" data-next-label="Sam. 6 février 2027, 21 h — Concert unique des Mandjap à Sigoyer" data-short-label="concert des Mandjap (6 févr.)">
             <div class="cal-date">
               <span class="cal-day num">6</span>
               <span class="cal-month">févr. 2027 · soir</span>
@@ -560,7 +560,7 @@
             </div>
           </li>
 
-          <li class="cal-item is-live">
+          <li class="cal-item is-live" data-event-end="2027-02-07T23:59:59+01:00" data-next-label="Dim. 7 février 2027 — Loto solidaire du Comité des fêtes" data-short-label="loto solidaire (7 févr.)">
             <div class="cal-date">
               <span class="cal-day num">7</span>
               <span class="cal-month">févr. 2027</span>
@@ -573,7 +573,7 @@
             </div>
           </li>
 
-          <li class="cal-item is-goal">
+          <li class="cal-item is-goal" data-event-end="2027-06-12T23:59:59+02:00" data-next-label="1er–12 juin 2027 — Départ pour Jard-sur-Mer" data-short-label="départ pour Jard-sur-Mer (1er–12 juin)">
             <div class="cal-date">
               <span class="cal-day num">1–12</span>
               <span class="cal-month">juin 2027</span>
@@ -827,6 +827,6 @@
     </div>
   </div>
 
-  <script src="app.js?v=20261203"></script>
+  <script src="app.js?v=20261205"></script>
 </body>
 </html>
