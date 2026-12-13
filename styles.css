@@ -404,6 +404,19 @@ strong { font-weight: 600; }
 .gauge-ticks strong { color: var(--amber-gold); font-weight: 600; }
 .gauge-ticks .tick-actions { color: var(--teal-light); }
 .gauge-ticks .tick-subventions { color: #8EC0EE; }
+.gauge-ticks--sources {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  align-items: start;
+}
+.gauge-ticks--sources > span {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.25;
+}
+.gauge-ticks--sources > span:nth-child(2) { text-align: center; }
+.gauge-ticks--sources > span:nth-child(3) { text-align: right; }
 
 /* Pilier 2 : Temps qui passe (compte à rebours J / H / M + jauge temporelle) */
 .live-dot {
