@@ -220,9 +220,18 @@ strong { font-weight: 600; }
 }
 .hero-media { position: absolute; inset: 0; display: grid; grid-template-columns: 1fr 1fr; }
 .hero-fig { position: relative; overflow: hidden; }
+.hero-fig::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 110px;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(180deg, rgba(12, 24, 32, .48) 0%, rgba(12, 24, 32, 0) 100%);
+}
 .hero-fig + .hero-fig { border-left: 1px solid rgba(255, 255, 255, .45); }
 .hero-fig img { width: 100%; height: 100%; object-fit: cover; }
-.hero-fig:first-child img { object-position: 50% 42%; }
+.hero-fig:first-child img { object-position: 54% 48%; }
 .hero-fig:last-child img { object-position: 50% 55%; }
 .hero-cap {
   position: absolute;
@@ -233,21 +242,28 @@ strong { font-weight: 600; }
   font-style: italic;
   font-size: var(--fs-sm);
   color: var(--white);
-  text-shadow: 0 1px 12px rgba(0, 0, 0, .55);
+  text-shadow: 0 1px 10px rgba(8, 18, 26, .88), 0 0 2px rgba(8, 18, 26, .65);
   padding-top: 8px;
-  border-top: 1px solid rgba(255, 255, 255, .72);
+  border-top: 1px solid rgba(255, 255, 255, .78);
 }
 .hero-cap .num { font-style: normal; }
 .hero-shade {
   position: absolute;
   inset: 0;
   z-index: 1;
-  background: linear-gradient(
-    180deg,
-    rgba(16, 32, 41, 0) 34%,
-    rgba(16, 32, 41, .52) 68%,
-    rgba(16, 32, 41, .88) 100%
-  );
+  background:
+    radial-gradient(
+      ellipse 78% 68% at 18% 92%,
+      rgba(12, 24, 32, .72) 0%,
+      rgba(12, 24, 32, .36) 46%,
+      rgba(12, 24, 32, 0) 78%
+    ),
+    linear-gradient(
+      180deg,
+      rgba(12, 24, 32, 0) 30%,
+      rgba(12, 24, 32, .56) 66%,
+      rgba(12, 24, 32, .92) 100%
+    );
 }
 .hero-text {
   position: relative;
@@ -264,6 +280,7 @@ strong { font-weight: 600; }
   font-variant-caps: all-small-caps;
   letter-spacing: .1em;
   color: var(--amber-gold);
+  text-shadow: 0 1px 12px rgba(8, 18, 26, .88);
   margin-bottom: 14px;
 }
 .hero-title {
@@ -274,6 +291,7 @@ strong { font-weight: 600; }
   letter-spacing: -0.02em;
   font-optical-sizing: auto;
   max-width: 15ch;
+  text-shadow: 0 2px 22px rgba(8, 18, 26, .76);
   margin-bottom: 18px;
 }
 .hero-title em { font-style: italic; color: var(--amber-gold); }
@@ -282,7 +300,8 @@ strong { font-weight: 600; }
   font-size: var(--fs-lead);
   line-height: 1.48;
   max-width: 52ch;
-  color: rgba(255, 255, 255, .94);
+  color: rgba(255, 255, 255, .96);
+  text-shadow: 0 1px 14px rgba(8, 18, 26, .82);
 }
 .hero-flyer { margin-top: 22px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
 .hero-flyer-link {

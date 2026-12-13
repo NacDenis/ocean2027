@@ -9,34 +9,44 @@
     {
       "id": "act-crepes",
       "label": "Crêpes Pass’Montagne (03/10/2026)",
-      "montant": 488
+      "montant": 488.5
     },
     {
       "id": "act-vanille",
       "label": "Vanille de La Réunion",
-      "montant": 500
+      "montant": 575
     },
     {
       "id": "act-popcorn",
-      "label": "Pop-corn Cinévadrouille",
-      "montant": 61
+      "label": "Pop-corn Cinévadrouille (ensemble des soirées)",
+      "montant": 107
     },
     {
       "id": "act-noel",
       "label": "Marché de Noël de Sigoyer",
-      "montant": 197
+      "montant": 217
+    },
+    {
+      "id": "action-bloc",
+      "label": "Soirée Bloc Session Gap (04/12/2026)",
+      "montant": 293
     },
     {
       "id": "act-croissants",
-      "label": "Croissants (2 premières sessions)",
-      "montant": 163
+      "label": "Croissants (ensemble des sessions)",
+      "montant": 214
+    },
+    {
+      "id": "act-tombola",
+      "label": "Grande tombola solidaire",
+      "montant": 1623
     }
   ],
   "subventions": [
     {
       "id": "sub-total",
-      "label": "Subventions",
-      "montant": 5080
+      "label": "Subventions et dons",
+      "montant": 6450
     }
   ]
 }

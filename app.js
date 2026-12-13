@@ -209,19 +209,21 @@
   updateEventsByDate();
   setInterval(updateEventsByDate, 600000);
 
-  /* ---------- 1b. Jauge synchronisée (Mécénat + Actions parents + Subventions) ---------- */
+  /* ---------- 1b. Jauge synchronisée (Mécénat + Actions parents + Subventions et dons) ---------- */
   const DEFAULT_COLLECTE = {
     objectif: 30140,
-    trousseAProjets: { montant: 1380, donateurs: 5, maj: "2026-11-28 01:06" },
+    trousseAProjets: { montant: 2070, donateurs: 9, maj: "2026-12-11 19:58" },
     actionsLocales: [
-      { id: "act-crepes", label: "Crêpes Pass’Montagne (03/10/2026)", montant: 488 },
-      { id: "act-vanille", label: "Vanille de La Réunion", montant: 500 },
-      { id: "act-popcorn", label: "Pop-corn Cinévadrouille", montant: 61 },
-      { id: "act-noel", label: "Marché de Noël de Sigoyer", montant: 197 },
-      { id: "act-croissants", label: "Croissants (2 premières sessions)", montant: 163 }
+      { id: "act-crepes", label: "Crêpes Pass’Montagne (03/10/2026)", montant: 488.5 },
+      { id: "act-vanille", label: "Vanille de La Réunion", montant: 575 },
+      { id: "act-popcorn", label: "Pop-corn Cinévadrouille (ensemble des soirées)", montant: 107 },
+      { id: "act-noel", label: "Marché de Noël de Sigoyer", montant: 217 },
+      { id: "action-bloc", label: "Soirée Bloc Session Gap (04/12/2026)", montant: 293 },
+      { id: "act-croissants", label: "Croissants (ensemble des sessions)", montant: 214 },
+      { id: "act-tombola", label: "Grande tombola solidaire", montant: 1623 }
     ],
     subventions: [
-      { id: "sub-total", label: "Subventions", montant: 5080 }
+      { id: "sub-total", label: "Subventions et dons", montant: 6450 }
     ]
   };
   let liveCollecte = DEFAULT_COLLECTE;
@@ -272,8 +274,8 @@
 
     if (typeof MODALS === "object" && MODALS["action-trousse"]) {
       MODALS["action-trousse"].html = `
-        ${fact("Mécénat (La Trousse à Projets)", `${fmtEur(trousse)}${donors ? ` (${donors} dons)` : ""}`, "Total réuni (mécénat + actions + subventions)", `${fmtEur(total)} / ${fmtEur(objectif)}`)}
-        <p>Répartition actuelle : <strong>${fmtEur(trousse)}</strong> de mécénat en ligne, <strong>${fmtEur(actions)}</strong> d’actions des parents et <strong>${fmtEur(subventions)}</strong> de subventions.</p>
+        ${fact("Mécénat (La Trousse à Projets)", `${fmtEur(trousse)}${donors ? ` (${donors} dons)` : ""}`, "Total réuni (mécénat + actions + subventions et dons)", `${fmtEur(total)} / ${fmtEur(objectif)}`)}
+        <p>Répartition actuelle : <strong>${fmtEur(trousse)}</strong> de mécénat en ligne, <strong>${fmtEur(actions)}</strong> d’actions des parents et <strong>${fmtEur(subventions)}</strong> de subventions et dons.</p>
         <p>La collecte défiscalisée en ligne reste ouverte jusqu’au <strong>10 janvier 2027</strong> pour les particuliers, artisans et entreprises (−60 % entreprises / −66 % particuliers).</p>
         <div class="modal-actions">
           <a href="${DONATE_URL}" target="_blank" rel="noopener" class="btn btn-primary">Donner sur le dossier n° 24947 ↗</a>
@@ -338,7 +340,7 @@
 
   /* ---------- 3. Crédits & helper médias ---------- */
   const CREDITS = [
-    { what: "Montagne de Céüse enneigée (en-tête gauche)", who: "Wikimedia Commons" },
+    { what: "Montagne de Céüse et lac de Sigoyer (en-tête gauche)", who: "Photographie locale — Projet Océan 2027" },
     { what: "Côte de Jard-sur-Mer (en-tête droite)", who: "Visuel de l’affiche officielle du projet — École de Sigoyer" },
     { what: "La Petite Céüse, escalade de bloc & gentianes des Alpes (Hautes-Alpes)", who: "Camptocamp.org, CC BY-SA" },
     { what: "Pastoralisme au Col du Noyer (Hautes-Alpes)", who: "Jan van der Straaten / Saxifraga, Wikimedia Commons, CC BY-SA" },
@@ -639,58 +641,56 @@
       kicker: "Action réalisée · 3 octobre 2026",
       title: "Vente de crêpes — Voitures anciennes au Pass’Montagne",
       html: `
-        ${fact("Argent récolté", "+ 488 €", "Partenaire accueillant", "Café / Resto Le Pass’Montagne")}
+        ${fact("Argent récolté", "+ 488,50 €", "Partenaire accueillant", "Café / Resto Le Pass’Montagne")}
         ${fig(PHOTOS.crepesBanderole, "Banderole peinte par les enfants : Une crêpe = Un pas vers l’océan", "Stand de crêpes au Pass’Montagne")}
-        <p>Le <strong>3 octobre 2026</strong> à Sigoyer, les parents et élèves ont tenu un stand de crêpes lors de la démonstration de voitures anciennes au <strong>Pass’Montagne</strong>, permettant de récolter précisément <strong>488 €</strong>.</p>
+        <p>Le <strong>3 octobre 2026</strong> à Sigoyer, les parents et élèves ont tenu un stand de crêpes lors de la démonstration de voitures anciennes au <strong>Pass’Montagne</strong>, permettant de récolter précisément <strong>488,50 €</strong>.</p>
         <p class="modal-note">Un très grand merci au café/restaurant Le Pass’Montagne pour son accueil généreux !</p>`
     },
     "act-vanille": {
       kicker: "Action réalisée · Automne 2026",
       title: "Vente solidaire de vanille de La Réunion",
       html: `
-        ${fact("Argent récolté", "+ 500 €", "Bénéficiaire", "Projet Océan 2027")}
-        <p>Une vente solidaire de gousses de <strong>vanille de La Réunion</strong> menée auprès des familles et des habitants du village a remporté un beau succès, ajoutant <strong>500 €</strong> à la cagnotte.</p>`
+        ${fact("Argent récolté", "+ 575 €", "Bénéficiaire", "Projet Océan 2027")}
+        <p>Une vente solidaire de gousses de <strong>vanille de La Réunion</strong> menée auprès des familles et des habitants du village a remporté un beau succès, ajoutant <strong>575 €</strong> à la cagnotte.</p>`
     },
     "act-popcorn": {
       kicker: "Action réalisée · Automne 2026",
-      title: "Vente de pop-corn — Séance Cinévadrouille",
+      title: "Vente de pop-corn — Soirées Cinévadrouille",
       html: `
-        ${fact("Argent récolté", "+ 61 €", "Équipe mobilisée", "L’enseignante et 5 élèves de CM")}
-        <p>Lors de la séance de cinéma avec <strong>Cinévadrouille</strong> à Sigoyer, l’enseignante accompagnée de cinq élèves de CM a tenu un stand de pop-corn qui a rapporté <strong>61 €</strong>.</p>`
+        ${fact("Argent récolté", "+ 107 €", "Équipe mobilisée", "L’enseignante et des élèves de CM")}
+        <p>Pour l’ensemble des soirées cinéma avec <strong>Cinévadrouille</strong> à Sigoyer, l’enseignante accompagnée d’élèves de CM a tenu le stand de pop-corn, permettant de récolter <strong>107 €</strong> au total.</p>`
     },
     "act-noel": {
       kicker: "Action réalisée · Dimanche 22 novembre 2026",
       title: "Marché de Noël de Sigoyer — Objets créés par les enfants",
       html: `
-        ${fact("Argent récolté", "+ 197 €", "Lieu", "Salle des Deux Céüze · Sigoyer")}
+        ${fact("Argent récolté", "+ 217 €", "Lieu", "Salle des Deux Céüze · Sigoyer")}
         <div class="modal-duo">
           <figure>${fig(PHOTOS.noelKeychains, "Porte-clés marins fabriqués par les élèves (poulpes, requin, tortues, dauphin, poisson)", "Créations des élèves de Sigoyer")}</figure>
           <figure>${fig(PHOTOS.noelTree, "Sapin blanc décoré des suspensions en bois peintes par les enfants pour le marché de Noël", "Stand du marché de Noël de Sigoyer")}</figure>
         </div>
-        <p>Les élèves ont vendu au <strong>marché de Noël de Sigoyer</strong> les objets qu’ils avaient fabriqués en classe (porte-clés sur le thème de l’océan et décorations de Noël), permettant de récolter <strong>197 €</strong> pour la cagnotte du voyage.</p>
+        <p>Les élèves ont vendu au <strong>marché de Noël de Sigoyer</strong> les objets qu’ils avaient fabriqués en classe (porte-clés sur le thème de l’océan et décorations de Noël), permettant de récolter <strong>217 €</strong> pour la cagnotte du voyage.</p>
         <p class="modal-note">Un très grand merci pour tout : merci aux organisateurs, aux bénévoles, aux familles et à toutes les personnes passées soutenir les enfants !</p>
         <div class="modal-poster">
           ${fig(PHOTOS.afficheNoel, "Affiche du Marché de Noël de Sigoyer — Salle des Deux Céüze", "Affiche du marché de Noël")}
         </div>`
     },
     "act-croissants": {
-      kicker: "Dernière session · Samedi 5 décembre 2026",
+      kicker: "Action réalisée · Nov.–déc. 2026",
       title: "Vente & livraison de croissants — Boulangerie de La Freissinouse",
       html: `
         ${fig(PHOTOS.croissantsBasket, "Croissants dorés et feuilletés de boulangerie artisanale dans un panier en osier", "Illustration libre de droits")}
-        ${fact("Gain actuel (2 premières sessions)", "+ 163 €", "Tarif & horaire", "2 € / croissant (min. 5) · 9 h")}
-        <p>À l’issue des <strong>2 premières sessions</strong>, le gain est actuellement de <strong>163 €</strong> — merci chaleureusement à tous les gourmands du village !</p>
-        <p>Pour financer leur <strong>Classe Océan</strong>, les <strong>élèves de CM de l’école de Sigoyer</strong> vous proposent de livrer directement chez vous des croissants frais en provenance de la <strong>boulangerie de La Freissinouse</strong> :</p>
+        ${fact("Argent récolté (ensemble des jours)", "+ 214 €", "Partenaire", "Boulangerie de La Freissinouse")}
+        <p>Sur l’ensemble des livraisons, l’opération croissants a permis de récolter <strong>214 €</strong> — merci chaleureusement à tous les gourmands du village !</p>
+        <p>Au vu du succès, de l’engouement des enfants pour effectuer les livraisons à pied ou à vélo le samedi matin, et du retour très positif des habitants du village quant à cette belle occasion de participer à la cagnotte du projet tout en profitant dès 9 h le samedi matin de bons croissants tout frais, cette opération « vente de croissants » sera très certainement renouvelée en 2027. <strong>Dates à définir courant janvier 2027.</strong></p>
         <ul>
-          <li><strong>Dernière session</strong> le <strong>5 décembre 2026</strong>.</li>
-          <li><strong>Secteurs livrés à domicile (~9 h / 9 h 30) :</strong> Le Villars, le Village et Saint-Laurent <em>(pas de livraison sur le secteur des Guérins)</em>.</li>
-          <li><strong>Nouveauté — Retrait à la mairie :</strong> si vous habitez un secteur non couvert par le passage à domicile, vous pouvez récupérer vos croissants à <strong>9 h devant la mairie</strong>.</li>
-          <li><strong>Règlement à la livraison :</strong> merci de prévoir l’appoint ou un chèque à l’ordre de la <strong>Coopérative scolaire</strong>.</li>
+          <li><strong>Secteurs livrés à domicile (~9 h / 9 h 30) :</strong> Le Villars, le Village et Saint-Laurent <em>(et retrait à 9 h devant la mairie pour les autres secteurs)</em>.</li>
+          <li><strong>Partenaire :</strong> croissants frais de la <strong>boulangerie de La Freissinouse</strong>.</li>
         </ul>
         ${fig(PHOTOS.croissantsTable, "Deux croissants frais au beurre sur une table de petit-déjeuner avec un café", "Illustration libre de droits")}`
     },
     "action-bloc": {
-      kicker: "Prochain rendez-vous · Vendredi 4 décembre",
+      kicker: "Action réalisée · Vendredi 4 décembre 2026",
       title: "Contest de Noël à Bloc Session Gap — Crêpes, falafels & tourtons",
       theme: "modal--bloc",
       html: `
@@ -797,7 +797,7 @@
           "/>
         </svg>
         <div class="bloc-inner">
-          ${fact("Date", "Vendredi 4 décembre 2026", "Lieu", "Bloc Session Gap (Tokoro)")}
+          ${fact("Argent récolté", "+ 293 €", "Lieu & date", "Bloc Session Gap · 4 déc. 2026")}
           <div class="bloc-banderole" role="note" aria-label="De l’énergie pour les bras, avec de bons produits locaux">
             <svg viewBox="0 0 760 118" xmlns="http://www.w3.org/2000/svg">
               <polygon points="6,30 64,30 64,104 6,104 24,67" fill="#0F2D4A" stroke="#10202C" stroke-width="2.4"/>
@@ -814,8 +814,8 @@
             ${fig(PHOTOS.afficheBloc, "Affiche du Contest de Noël à Bloc Session Gap — Vente de crêpes, tourtons et falafels sans gluten au profit de la classe océan de Sigoyer", "Affiche Contest de Noël — Bloc Session Gap")}
           </div>
           <div class="bloc-lead">
-            <p>À l’occasion du <strong>Contest de Noël à Bloc Session Gap</strong>, tout sera prêt pour vous régaler avec de bons <strong>produits locaux</strong> préparés au profit de la classe océan de nos petits Sigoyards.</p>
-            <p class="bloc-cheer">Venez nombreux encourager et soutenir les grimpeurs et grimpeuses&nbsp;!</p>
+            <p>À l’occasion du <strong>Contest de Noël à Bloc Session Gap</strong>, notre stand de <strong>produits locaux</strong> (crêpes, falafels sans gluten et tourtons) a permis de récolter <strong>293 €</strong> au profit de la classe océan de nos petits Sigoyards.</p>
+            <p class="bloc-cheer">Un grand merci à Bloc Session Gap et à tous les grimpeurs et grimpeuses&nbsp;!</p>
           </div>
           <ul>
             <li><strong>Au menu :</strong> crêpes sucrées (<strong>2 €</strong>), sachets de tourtons du Champsaur (<strong>5 €</strong>) et assiettes de 5 falafels <strong>sans gluten</strong> + sauce (<strong>5 €</strong>).</li>
@@ -860,7 +860,7 @@
       kicker: "En cours · Clôture le 10 janvier 2027",
       title: "Collecte de mécénat — La Trousse à Projets n° 24947",
       html: `
-        ${fact("Déjà réunis (toutes sources)", "7 869 € / 30 140 €", "Déduction fiscale", "− 60 % / − 66 %")}
+        ${fact("Déjà réunis (toutes sources)", "12 038 € / 30 140 €", "Déduction fiscale", "− 60 % / − 66 %")}
         <p>La collecte défiscalisée en ligne reste ouverte jusqu’au <strong>10 janvier 2027</strong> pour les particuliers, artisans et entreprises.</p>
         <div class="modal-actions">
           <a href="${DONATE_URL}" target="_blank" rel="noopener" class="btn btn-primary">Donner sur le dossier n° 24947 ↗</a>
@@ -870,14 +870,15 @@
       kicker: "15 décembre 2026 · Grande tombola solidaire",
       title: "Grande tombola solidaire — Association des agricultrices",
       html: `
-        ${fact("Lots à gagner", "3 paniers de produits locaux", "Prix du ticket", "2 € (100 % reversé à l’école)")}
+        ${fact("Argent récolté", "+ 1 623 €", "Lots à gagner", "3 paniers de produits locaux")}
         <div class="modal-poster">
           ${fig(PHOTOS.afficheTombola, "Affiche de la Grande Tombola Solidaire organisée par l’association des agricultrices", "Affiche officielle de la tombola")}
         </div>
-        <p>L’<strong>association des agricultrices</strong> organise une grande tombola solidaire avec la participation, pour les <strong>trois paniers</strong>, des <strong>productrices et producteurs locaux</strong>. <strong>Toutes les recettes sont reversées à la classe océanique de l’école</strong>.</p>
+        <p><strong>Un franc succès : 1 623 € récoltés !</strong> Un très grand merci à toutes les personnes qui ont participé et qui auront peut-être la chance de déguster les fabuleux paniers locaux offerts.</p>
+        <p>Organisée par l’<strong>association des agricultrices</strong> avec la participation, pour les <strong>trois paniers</strong>, des <strong>productrices et producteurs locaux</strong>, cette tombola reverse <strong>100 % des recettes à la classe océanique de l’école</strong>.</p>
         <p><strong>Composition des paniers :</strong> légumes, fromages, charcuterie, confitures, pâtes, farine, vin, huiles essentielles, viande d’agneau, cours équestre — le tout offert par les productrices et producteurs locaux.</p>
         <div class="modal-actions">
-          <a href="#contact" class="btn btn-primary" data-close-jump>Prendre des tickets ou nous écrire</a>
+          <a href="#contact" class="btn btn-primary" data-close-jump>Nous écrire</a>
         </div>`
     },
     "act-mandjap": {
