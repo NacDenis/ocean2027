@@ -642,7 +642,9 @@
       title: "Vente de crêpes — Voitures anciennes au Pass’Montagne",
       html: `
         ${fact("Argent récolté", "+ 488,50 €", "Partenaire accueillant", "Café / Resto Le Pass’Montagne")}
-        ${fig(PHOTOS.crepesBanderole, "Banderole peinte par les enfants : Une crêpe = Un pas vers l’océan", "Stand de crêpes au Pass’Montagne")}
+        <div class="modal-pano">
+          ${fig(PHOTOS.crepesBanderole, "Banderole peinte par les enfants : Une crêpe = Un pas vers l’océan", "Stand de crêpes au Pass’Montagne")}
+        </div>
         <p>Le <strong>3 octobre 2026</strong> à Sigoyer, les parents et élèves ont tenu un stand de crêpes lors de la démonstration de voitures anciennes au <strong>Pass’Montagne</strong>, permettant de récolter précisément <strong>488,50 €</strong>.</p>
         <p class="modal-note">Un très grand merci au café/restaurant Le Pass’Montagne pour son accueil généreux !</p>`
     },
@@ -684,7 +686,7 @@
         <p>Sur l’ensemble des livraisons, l’opération croissants a permis de récolter <strong>214 €</strong> — merci chaleureusement à tous les gourmands du village !</p>
         <p>Au vu du succès, de l’engouement des enfants pour effectuer les livraisons à pied ou à vélo le samedi matin, et du retour très positif des habitants du village quant à cette belle occasion de participer à la cagnotte du projet tout en profitant dès 9 h le samedi matin de bons croissants tout frais, cette opération « vente de croissants » sera très certainement renouvelée en 2027. <strong>Dates à définir courant janvier 2027.</strong></p>
         <ul>
-          <li><strong>Secteurs livrés à domicile (~9 h / 9 h 30) :</strong> Le Villars, le Village et Saint-Laurent <em>(et retrait à 9 h devant la mairie pour les autres secteurs)</em>.</li>
+          <li><strong>Secteurs livrés à domicile (~9 h / 9 h 30) :</strong> Le Villars, le Village, Saint-Laurent, les autres quartiers du village ainsi que le col des Guérins en fonction des commandes <em>(et retrait possible à 9 h devant la mairie)</em>.</li>
           <li><strong>Partenaire :</strong> croissants frais de la <strong>boulangerie de La Freissinouse</strong>.</li>
         </ul>
         ${fig(PHOTOS.croissantsTable, "Deux croissants frais au beurre sur une table de petit-déjeuner avec un café", "Illustration libre de droits")}`
